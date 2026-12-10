@@ -11,8 +11,15 @@ config_version=5
 [application]
 
 config/name="HLSS HackClub Game"
+run/main_scene="uid://c5br0hsvybi4e"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://assets/icon.svg"
+
+[autoload]
+
+GameManager="*uid://btv020t15iv2l"
+Debug="*uid://b8mjfnvam8tjn"
+Luacmds="*uid://cwld16gg6ogj8"
 
 [display]
 
@@ -26,3 +33,5 @@ window/stretch/aspect="expand"
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

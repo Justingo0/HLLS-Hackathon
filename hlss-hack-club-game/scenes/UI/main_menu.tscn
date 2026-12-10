@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cv5imlh5gyewj"]
+
+[ext_resource type="Script" uid="uid://kwveylmwexa6" path="res://scripts/UI/funny_text.gd" id="1_qwnig"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_pje2h"]
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_qwnig"]
+font_color = Color(0.9699662, 0.9699662, 0, 1)
+
+[node name="MainMenu" type="Control" unique_id=1670509279]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainMenuText" type="Label" parent="." unique_id=840254726]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 60.0
+offset_right = 872.0
+offset_bottom = 185.0
+text = "Main Menu"
+label_settings = SubResource("LabelSettings_pje2h")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FunnyText" type="Label" parent="." unique_id=878220613]
+layout_mode = 0
+offset_left = 581.00006
+offset_top = 254.0
+offset_right = 641.67487
+offset_bottom = 277.0
+rotation = -0.52883476
+label_settings = SubResource("LabelSettings_qwnig")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("1_qwnig")
