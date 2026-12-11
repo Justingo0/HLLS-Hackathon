@@ -12,5 +12,7 @@
 	"drop_bind": "o",
 	"interact_bind": "z",
 	"attack_bind": "x",
-	"reload_bind": "r"
+	"reload_bind": "r",
+	
+	"mouse_sensitivity":0.05,
 }

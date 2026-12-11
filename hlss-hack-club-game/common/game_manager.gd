@@ -28,5 +28,7 @@ var down_bind:StringName = ""
 var reload_bind:StringName = ""
 var interact_bind:StringName = ""
 
+var mouse_sensitivity:float = 0.0
+
 func change_scene(scene:StringName):
 	get_tree().call_deferred("change_scene_to_file", scene);

@@ -24,6 +24,7 @@ func _ready():
 	GameManager.attack_bind = Luacmds.config_get("attack_bind");
 	GameManager.reload_bind = Luacmds.config_get("reload_bind");
 	GameManager.interact_bind = Luacmds.config_get("interact_bind");
+	GameManager.mouse_sensitivity = Luacmds.config_get("mouse_sensitivity")
 	
 #	GameManager.godmode = strToBool(Luacmds.config_get("godmode"));
 	#GameManager.debug_enabled = strToBool(Luacmds.config_get("debug"));
