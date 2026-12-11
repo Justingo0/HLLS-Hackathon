@@ -1,12 +1,19 @@
 [gd_scene format=3 uid="uid://cv5imlh5gyewj"]
 
-[ext_resource type="Script" uid="uid://kwveylmwexa6" path="res://scripts/UI/funny_text.gd" id="1_qwnig"]
+[ext_resource type="Script" uid="uid://kwveylmwexa6" path="res://scripts/UI/main_menu/funny_text.gd" id="1_qwnig"]
+[ext_resource type="Script" uid="uid://dooe87vdkybor" path="res://scripts/UI/main_menu/main_menu.gd" id="1_yonvy"]
+[ext_resource type="Texture2D" uid="uid://sbdv75ok48hg" path="res://assets/images/loading_spinner.png" id="3_tfcbk"]
+[ext_resource type="Script" uid="uid://dwytolxdhbt" path="res://scripts/UI/main_menu/texture_rect.gd" id="4_tfcbk"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_pje2h"]
 font_size = 64
 
 [sub_resource type="LabelSettings" id="LabelSettings_qwnig"]
+font_size = 24
 font_color = Color(0.9699662, 0.9699662, 0, 1)
+outline_size = 2
+shadow_size = 0
+shadow_color = Color(0, 0, 0, 0.35686275)
 
 [node name="MainMenu" type="Control" unique_id=1670509279]
 layout_mode = 3
@@ -15,6 +22,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_yonvy")
 
 [node name="MainMenuText" type="Label" parent="." unique_id=840254726]
 layout_mode = 0
@@ -22,19 +30,33 @@ offset_left = 250.0
 offset_top = 60.0
 offset_right = 872.0
 offset_bottom = 185.0
-text = "Main Menu"
+text = "GameManager.game_name"
 label_settings = SubResource("LabelSettings_pje2h")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="FunnyText" type="Label" parent="." unique_id=878220613]
 layout_mode = 0
-offset_left = 581.00006
-offset_top = 254.0
-offset_right = 641.67487
-offset_bottom = 277.0
+offset_left = 516.0
+offset_top = 244.0
+offset_right = 949.3333
+offset_bottom = 459.85986
 rotation = -0.52883476
+text = "null"
 label_settings = SubResource("LabelSettings_qwnig")
 horizontal_alignment = 1
-vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
 script = ExtResource("1_qwnig")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1528859411]
+layout_mode = 0
+offset_left = 1035.0
+offset_top = 531.0
+offset_right = 1138.0
+offset_bottom = 634.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("3_tfcbk")
+expand_mode = 3
+stretch_mode = 4
+script = ExtResource("4_tfcbk")

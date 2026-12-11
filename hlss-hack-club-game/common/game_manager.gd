@@ -30,3 +30,6 @@ var interact_bind:StringName = ""
 
 func change_scene(scene:StringName):
 	get_tree().call_deferred("change_scene_to_file", scene);
+	
+func sleep(seconds: float) -> void:
+	await get_tree().create_timer(seconds).timeout;
