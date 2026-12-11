@@ -10,4 +10,4 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	rotation_degrees = rotation_degrees + 2;
 	if rotation_degrees == 360:
-		rotation_degrees = 1;
+		rotation_degrees = 0;
