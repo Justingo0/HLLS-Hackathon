@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://c5br0hsvybi4e"]
 
 [ext_resource type="Script" uid="uid://b87dr1fls73su" path="res://game_loader/game_loader.gd" id="1_yrcuo"]
+[ext_resource type="Texture2D" uid="uid://sbdv75ok48hg" path="res://assets/images/loading_spinner.png" id="2_jkkcm"]
+[ext_resource type="Script" uid="uid://dwytolxdhbt" path="res://scripts/UI/main_menu/texture_rect.gd" id="3_6srvy"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_uut5c"]
 font_size = 71
@@ -40,3 +42,15 @@ label_settings = SubResource("LabelSettings_a6u0p")
 horizontal_alignment = 1
 vertical_alignment = 1
 text_direction = 1
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1670403336]
+layout_mode = 0
+offset_left = 1035.0
+offset_top = 531.0
+offset_right = 1138.0
+offset_bottom = 634.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("2_jkkcm")
+expand_mode = 3
+stretch_mode = 4
+script = ExtResource("3_6srvy")
