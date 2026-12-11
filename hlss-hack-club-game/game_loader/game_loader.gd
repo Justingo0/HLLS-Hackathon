@@ -6,14 +6,18 @@ func strToBool(str:String):
 		return true;
 	else:
 		return false;
-
-func _process(delta: float):
+func _ready():
 	GameManager.debug_enabled = true;
 	print("game_loader:\tStarting game...");
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED);
 	print("game_loader:\tLoading config...");
-
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN);
+	#	GameManager.godmode = strToBool(Files.config_get("godmode"));
+	#GameManager.debug_enabled = strToBool(Files.config_get("debug"));
+	if GameManager.godmode:
+		print("God mode is on!");
+
+func _process(delta: float):
 	GameManager.jump_bind = Files.config_get("jump_bind");
 	GameManager.dash_bind = Files.config_get("dash_bind");
 	GameManager.up_bind = Files.config_get("up_bind");
@@ -24,11 +28,6 @@ func _process(delta: float):
 	GameManager.attack_bind = Files.config_get("attack_bind");
 	GameManager.reload_bind = Files.config_get("reload_bind");
 	GameManager.interact_bind = Files.config_get("interact_bind");
-	
-#	GameManager.godmode = strToBool(Files.config_get("godmode"));
-	#GameManager.debug_enabled = strToBool(Files.config_get("debug"));
-	if GameManager.godmode:
-		print("God mode is on!");
 	
 	print("game_loader:\tInitializing Random");
 	Random.init();
