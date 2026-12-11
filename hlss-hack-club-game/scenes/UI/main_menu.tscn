@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://kwveylmwexa6" path="res://scripts/UI/main_menu/funny_text.gd" id="1_qwnig"]
 [ext_resource type="Script" uid="uid://dooe87vdkybor" path="res://scripts/UI/main_menu/main_menu.gd" id="1_yonvy"]
+[ext_resource type="Script" uid="uid://bkt35m8uh0yuj" path="res://scripts/UI/main_menu/main_menu_text.gd" id="2_e2p27"]
 [ext_resource type="Texture2D" uid="uid://sbdv75ok48hg" path="res://assets/images/loading_spinner.png" id="3_tfcbk"]
 [ext_resource type="Script" uid="uid://dwytolxdhbt" path="res://scripts/UI/main_menu/texture_rect.gd" id="4_tfcbk"]
 
@@ -34,6 +35,7 @@ text = "GameManager.game_name"
 label_settings = SubResource("LabelSettings_pje2h")
 horizontal_alignment = 1
 vertical_alignment = 1
+script = ExtResource("2_e2p27")
 
 [node name="FunnyText" type="Label" parent="." unique_id=878220613]
 layout_mode = 0

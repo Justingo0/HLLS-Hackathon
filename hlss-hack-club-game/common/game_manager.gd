@@ -3,6 +3,8 @@ extends Node
 # Environment
 var main_scene = "res://scenes/UI/main_menu.tscn" #Scene to load after GameSetup is done
 var debug_enabled:bool = true # set in game_loader
+var game_name:String = "GameManager.game_name";
+
 # Player
 
 
@@ -28,8 +30,13 @@ var down_bind:StringName = ""
 var reload_bind:StringName = ""
 var interact_bind:StringName = ""
 
-func change_scene(scene:StringName):
-	get_tree().call_deferred("change_scene_to_file", scene);
+func change_scene(scene:PackedScene): # requires a packedScene
+	get_tree().change_scene_to_packed(scene);
 	
+func load_and_change_scene(scene:StringName): #loads a packedScene and calls change_scene
+	var level = load(scene);
+	change_scene(level);
+
+
 func sleep(seconds: float) -> void:
 	await get_tree().create_timer(seconds).timeout;

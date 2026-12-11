@@ -7,7 +7,7 @@ func strToBool(str:String):
 	else:
 		return false;
 
-func _ready():
+func _process(delta: float):
 	GameManager.debug_enabled = true;
 	print("game_loader:\tStarting game...");
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED);
@@ -30,6 +30,10 @@ func _ready():
 	if GameManager.godmode:
 		print("God mode is on!");
 	
+	print("game_loader:\tInitializing Random");
 	Random.init();
+	
+	print("game_loader:\tLoading main scene");
 
-	GameManager.change_scene(GameManager.main_scene);
+	var main_scene = load(GameManager.main_scene);
+	GameManager.change_scene(main_scene);
