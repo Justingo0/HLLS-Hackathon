@@ -35,9 +35,9 @@ end
 
 CONFIG_OUT = 0; -- global variable that godot will read from
 
-local json = require("libraries.dkjson");
+local json = require("lua.libraries.dkjson");
 
-local json_str = readFile(DATA_ROOT .. "/config.json");
+local json_str = readFile(DATA_ROOT .. "/settings.json");
 
 if CONFIG_TYPE == false then -- if loading a value
 	gprint("Loading configuration key: " .. CONFIG_KEY);
@@ -45,7 +45,7 @@ if CONFIG_TYPE == false then -- if loading a value
 	CONFIG_OUT = dat[CONFIG_KEY];
 	gprint("Finished loading value from key: " .. CONFIG_KEY);
 else -- if writing a value
-	sprint("Config writing is not implemented yet!");
+	gprint("Config writing is not implemented yet!");
 	-- gprint("Writing configuration key: " .. CONFIG_KEY);
 
 	-- gprint("Finished writing value from key: " .. CONFIG_KEY);

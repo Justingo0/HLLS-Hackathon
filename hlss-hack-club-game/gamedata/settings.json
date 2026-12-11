@@ -1,0 +1,16 @@
+{
+	"debug":false,
+
+	"godmode":false,
+
+	"jump_bind": "space",
+	"dash_bind": "shift",
+	"up_bind": "u_arrow",
+	"down_bind": "d_arrow",
+	"left_bind": "l_arrow",
+	"right_bind": "r_arrow",
+	"drop_bind": "o",
+	"interact_bind": "z",
+	"attack_bind": "x",
+	"reload_bind": "r"
+}
