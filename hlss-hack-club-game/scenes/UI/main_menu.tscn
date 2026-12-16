@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://kwveylmwexa6" path="res://scripts/UI/main_menu/funny_text.gd" id="1_qwnig"]
 [ext_resource type="Script" uid="uid://dooe87vdkybor" path="res://scripts/UI/main_menu/main_menu.gd" id="1_yonvy"]
 [ext_resource type="Script" uid="uid://bkt35m8uh0yuj" path="res://scripts/UI/main_menu/main_menu_text.gd" id="2_e2p27"]
+[ext_resource type="Script" uid="uid://wvsthxpdgyq5" path="res://scripts/UI/main_menu/playbutton.gd" id="4_tfcbk"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_pje2h"]
 font_size = 64
@@ -48,3 +49,15 @@ horizontal_alignment = 1
 autowrap_mode = 3
 clip_text = true
 script = ExtResource("1_qwnig")
+
+[node name="Button" type="Button" parent="." unique_id=1336781183]
+layout_mode = 0
+offset_left = 532.0
+offset_top = 331.0
+offset_right = 767.0
+offset_bottom = 389.0
+text = "play
+"
+script = ExtResource("4_tfcbk")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

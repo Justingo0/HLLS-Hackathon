@@ -32,7 +32,7 @@ var interact_bind:StringName;
 func change_scene(scene:PackedScene): # requires a packedScene
 	get_tree().change_scene_to_packed(scene);
 	
-func load_and_change_scene(scene:StringName): #loads a packedScene and calls change_scene
+func load_and_change_scene(scene:String): #loads a packedScene and calls change_scene
 	var level = load(scene);
 	change_scene(level);
 
