@@ -2,13 +2,14 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 # music drops 6 seconds in
+var title_sequence_stage:int = 0;
+
+
 func _ready() -> void:
-	var music_player := AudioStreamPlayer.new();
-	add_child(music_player);
-	music_player.stream = preload("res://assets/audio/title.ogg");
-	music_player.play();
+	GameManager.music_player.stream = GameManager.main_menu_music;
+	GameManager.music_player.play();
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	title_sequence_stage = GameManager.get_approx_runtime() >=6;

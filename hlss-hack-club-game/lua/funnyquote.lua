@@ -2,15 +2,50 @@ function gprint(string)
   print("funnyquote:\t" .. string);
 end
 
-local quotes = { "We need anime girls in this game", "Minesweeper roguelike dating sim horror game", "Why orb",
-  "Multithreading power 🔥",
-  "YOU UNLOCK CHARACTERS TO DATE. IM A GENIOUS", "if you leave it in the oven too long it gets burnt", "hip hip hooray",
-  "I just use it when I know I need it for example when larping I mean lerping I mean larping I mean LERPING @Corny Jokes HELP"
-  , "¯\\_(ツ)_/¯Im not artimatologist" };
+function readFile(path) -- simple wrapper function for reading from kv
+	if string == nil or path == nil then
+		gprint("readFile(): Not enough arguments");
+		return "nil";
+	end
+	local file = assert(io.open(path, "r"));
+	if not file then
+		gprint("Could not open file: " .. path);
+	end
+	local out = file:read("*all");
+	file:close();
+	return out;
+end
 
-if NUMBER % #quotes == 0 then
-  math.randomseed(os.time())
-  NUMBER = math.random(0, #quotes);
+local splashes = readFile(DATA_ROOT .. "/splashes");
+
+local quotes = {};         -- list of commands from the init file
+
+local index = 1;           -- keep track of what string is being built
+
+local tmp = "";            -- variable for storing building strings
+
+for i = 1, #splashes do
+  local char = splashes:sub(i, i);
+  if char ~= "\n" and i < #splashes then
+    tmp = tmp .. char;
+  elseif i >= #splashes then
+    if char ~= "\n" then
+      tmp = tmp .. char;
+    else
+      table.insert(quotes, index, tmp)
+      index = index + 1;
+      tmp = "";
+    end
+  else
+    table.insert(quotes, index, tmp)
+    index = index + 1;
+    tmp = "";
+  end
+end
+
+if (NUMBER % #quotes) == 0 then
+  print("Index was 0!");
+  NUMBER = 2;
 end
 
 gprint(str(NUMBER % #quotes));

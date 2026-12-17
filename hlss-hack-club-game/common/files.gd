@@ -24,7 +24,7 @@ func config_get(key:String):#this function gets the value of a key from the conf
 		printerr("Error in Lua code: ", result);#oh no lua error :(
 		printerr("Loading config key '" + key +"' failed");
 		output = str(result);
-		get_tree().quit();
+		GameManager.exit_game();
 		
 	return output;
 
@@ -52,7 +52,7 @@ func config_set(key:String,value):#this function stores a value into a key from 
 		printerr("Error in Lua code: ", result);#oh no lua error :(
 		printerr("Setting config key '" + key +"' failed");
 		output = str(result);
-		get_tree().quit();
+		GameManager.exit_game();
 		
 	return output;
 

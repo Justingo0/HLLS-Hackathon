@@ -1,9 +1,12 @@
 extends Label
 
 # Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
-	text = Luacmds.get_funny_message();
+	visible = false;
+	text = GameManager.funny_msg;
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	var tss:int = get_parent().title_sequence_stage;
+	visible = (tss==1);

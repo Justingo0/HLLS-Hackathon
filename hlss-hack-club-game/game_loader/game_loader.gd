@@ -22,6 +22,7 @@ func load_data() -> void:
 
 	GameManager.sleep(0.25); #makes the loading screen not look stupid
 
+	# Load configs
 	GameManager.jump_bind = Files.config_get("jump_bind");
 	GameManager.dash_bind = Files.config_get("dash_bind");
 	GameManager.up_bind = Files.config_get("up_bind");
@@ -32,13 +33,23 @@ func load_data() -> void:
 	GameManager.attack_bind = Files.config_get("attack_bind");
 	GameManager.reload_bind = Files.config_get("reload_bind");
 	GameManager.interact_bind = Files.config_get("interact_bind");
-	
+	GameManager.music_volume = Files.config_get("music_volume");
+	GameManager.sfx_volume = Files.config_get("sfx_volume");
+
+	GameManager.music_volume = GameManager.music_volume / 100.0;
+	GameManager.sfx_volume = GameManager.sfx_volume / 100.0;
+	GameManager.console_open = false;
+
+	GameManager.init(); # everything is loaded, then initialise the gamemanager.
+
 	print("game_loader:\tInitializing Random");
 	Random.init();
-	
-	print("game_loader:\tLoading main scene");
 
+	print("game_loader:\tLoading main scene");
+	GameManager.funny_msg = Luacmds.get_funny_message();
 	loaded_scene = load(GameManager.main_scene);
+	GameManager.main_menu_music =  load("res://assets/audio/title.ogg");
+
 	load_complete = true;
 
 	load_finish.call_deferred("Finished Loading");

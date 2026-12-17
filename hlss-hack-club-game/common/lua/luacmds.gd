@@ -5,7 +5,8 @@ func get_funny_message():
 	var lua = LuaState.new()
 	lua.open_libraries()
 	lua.globals.set("NUMBER",Random.roll(1,256)); # idk
-
+	lua.globals.set("DATA_ROOT",ProjectSettings.globalize_path("res://gamedata")); #pass the data folder to the script
+	
 	var result = lua.do_file("res://lua/funnyquote.lua")
 	
 	var output = lua.globals.get("QUOTE");# store lua output
@@ -16,7 +17,17 @@ func get_funny_message():
 		
 	return output;
 
-func eval_cmdline(input:String):
+func lua_set_music_volume(volume:int):
+	GameManager.music_volume = volume / 100.0;
+	GameManager.music_player.volume_db = linear_to_db(GameManager.music_volume);
+
+func lua_set_sfx_volume(volume:int):
+	GameManager.sfx_volume = volume;
+
+func lua_set_master_volume(volume:int):
+	GameManager.master_volume = volume;
+
+func eval_cmdline(input:String) -> String:
 	var lua = LuaState.new()
 	lua.open_libraries()
 	
@@ -28,15 +39,22 @@ func eval_cmdline(input:String):
 	var current_path = package_obj.get("path")
 	package_obj.set("path", current_path + ";" + pattern1 + ";" + pattern2); #it works so idc thanks stackoverflow
 	
-	lua.globals.set("CMDLINE_INPUT",input); #pass the config key to the script
+	lua.globals.set("GDSCRIPT_GLOBAL_CONSOLE_OPEN",GameManager.music_volume);
+	lua.globals.set("GDSCRIPT_GLOBAL_MUSIC_VOLUME",GameManager.music_volume);
+
+	lua.globals.set("CMDLINE_IN",input); #pass the input
 	lua.globals.set("DATA_ROOT",ProjectSettings.globalize_path("res://gamedata")); #pass the data folder to the script
-	
-	var result = lua.do_file("res://lua/confloader.lua")
-	var output = lua.globals.get("CONFIG_OUT");# store lua output
+	lua.globals.set("gdscript_exit_game", GameManager.exit_game);
+	lua.globals.set("gdscript_get_funny_message", Luacmds.get_funny_message);
+	lua.globals.set("gdscript_set_music_volume", lua_set_music_volume);
+	lua.globals.set("gdscript_set_sfx_volume", lua_set_sfx_volume);
+	lua.globals.set("gdscript_set_master_volume", lua_set_master_volume);
+
+	var result = lua.do_file("res://lua/cmdline.lua")
+	var output = lua.globals.get("CMDLINE_OUT");# store lua output
 	
 	if result is LuaError:
 		printerr("Error in Lua code: ", result);#oh no lua error :(
-		output = "null";
-		get_tree().quit();
+		return str(result);
 		
 	return output;

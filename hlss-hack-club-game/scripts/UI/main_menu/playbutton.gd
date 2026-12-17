@@ -8,7 +8,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:		
-	pass
+	var tss:int = get_parent().title_sequence_stage;
+	visible = (tss==1);
 	
 func _on_pressed() -> void:
 	print("Play button pressed");

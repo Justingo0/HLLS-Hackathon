@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://chywxuc55xe6l"]
+
+[ext_resource type="Script" uid="uid://br6t8wyytgeor" path="res://common/cmdline/cmdline.gd" id="1_2glis"]
+[ext_resource type="Script" uid="uid://dpoj1vb5ovrsk" path="res://common/cmdline/shell_input.gd" id="1_3mxa0"]
+[ext_resource type="Script" uid="uid://dfswkbmyas8jd" path="res://common/cmdline/shell_output.gd" id="3_q2fue"]
+
+[node name="Cmdline" type="Control" unique_id=440681339]
+top_level = true
+visibility_layer = 512
+z_index = -1
+z_as_relative = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2glis")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=704033854]
+color = Color(0.07450981, 0.15686275, 0.22352941, 0.6509804)
+polygon = PackedVector2Array(24, 384, 512, 384, 512, 640, 24, 640)
+uv = PackedVector2Array(24, 384, 512, 384, 512, 640, 24, 640)
+
+[node name="ShellInput" type="LineEdit" parent="." unique_id=1921120328]
+top_level = true
+visibility_layer = 512
+layout_mode = 0
+offset_left = 40.0
+offset_top = 600.0
+offset_right = 496.0
+offset_bottom = 633.0
+tooltip_text = "Enter a command here."
+placeholder_text = "Type a command..."
+emoji_menu_enabled = false
+deselect_on_focus_loss_enabled = false
+flat = true
+script = ExtResource("1_3mxa0")
+
+[node name="ShellOutput" type="RichTextLabel" parent="." unique_id=1893076131]
+top_level = true
+oversampling_with_scale = 1
+visibility_layer = 512
+layout_mode = 0
+offset_left = 40.0
+offset_top = 400.0
+offset_right = 496.0
+offset_bottom = 592.0
+focus_mode = 2
+scroll_following = true
+autowrap_mode = 1
+shortcut_keys_enabled = false
+selection_enabled = true
+deselect_on_focus_loss_enabled = false
+drag_and_drop_selection_enabled = false
+script = ExtResource("3_q2fue")
+
+[connection signal="editing_toggled" from="ShellInput" to="ShellInput" method="_on_editing_toggled"]
+[connection signal="text_submitted" from="ShellInput" to="ShellInput" method="_on_text_submitted"]

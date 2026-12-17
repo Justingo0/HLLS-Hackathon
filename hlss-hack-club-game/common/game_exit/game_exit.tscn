@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bmqgtp1uel7f7"]
+
+[ext_resource type="Script" uid="uid://f63m84fnruef" path="res://common/game_exit/game_exit.gd" id="1_kahrv"]
+
+[node name="GameExit" type="Control" unique_id=1873076331]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kahrv")
