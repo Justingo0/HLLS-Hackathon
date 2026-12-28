@@ -78,6 +78,33 @@ tracks/1/keys = {
 "values": [Vector3(-0.175, 0, -0.23)]
 }
 
+[sub_resource type="Animation" id="Animation_dqkch"]
+resource_name = "slash1"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.26666665),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.18675023, -4.3982296, -0.5078908), Vector3(0.027925268, -2.7122416, 1.1362094), Vector3(-1.1746066, -1.4590952, 0.0052359877)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.13333334, 0.27100796),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.71721816, 0.1276505, 0.98820555)]
+}
+
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=577467065]
 script = ExtResource("1_qhqgy")
 
