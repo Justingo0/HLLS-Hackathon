@@ -220,6 +220,7 @@ script = ExtResource("1_qhqgy")
 shape = SubResource("CapsuleShape3D_sar82")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2009098099]
+visible = false
 mesh = SubResource("BoxMesh_g2els")
 surface_material_override/0 = SubResource("StandardMaterial3D_qhqgy")
 
@@ -244,8 +245,13 @@ one_shot = true
 [node name="slashCooldown" type="Timer" parent="Sword" unique_id=1326406282]
 wait_time = 0.3
 
+[node name="hitboxTimer" type="Timer" parent="Sword" unique_id=1902908937]
+wait_time = 0.15
+
 [node name="Camera3D" type="Camera3D" parent="." unique_id=353773427]
 transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 0, 0.40830612, 0.0680182)
 
+[connection signal="body_entered" from="Sword" to="." method="_on_sword_body_entered"]
 [connection signal="timeout" from="Sword/comboTimer" to="." method="_on_combo_timer_timeout"]
 [connection signal="timeout" from="Sword/slashCooldown" to="." method="_on_slash_cooldown_timeout"]
+[connection signal="timeout" from="Sword/hitboxTimer" to="." method="_on_hitbox_timer_timeout"]

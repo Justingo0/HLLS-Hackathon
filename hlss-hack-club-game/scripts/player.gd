@@ -64,6 +64,7 @@ func slash():
 	slashCooldown.start()
 	canSlash = false
 	hitbox = true
+	hitboxTimer.start()
 
 func _on_combo_timer_timeout() -> void:
 	slashCount -= 1
@@ -71,9 +72,26 @@ func _on_combo_timer_timeout() -> void:
 	print("slashReturn" + str(slashCount % 3))
 	slashCount = 0
 
+func _on_hitbox_timer_timeout() -> void:
+	hitbox = false
+
 func _on_slash_cooldown_timeout() -> void:
 	canSlash = true
 
 func _on_sword_body_entered(body: Node3D) -> void:
-	if canSlash and body.is_in_group("enemy"):
+	if hitbox and body.is_in_group("enemy"):
 		body.takeDamage(damage)
+		shakeCamera(0.06, 0.1)
+
+func shakeCamera(shakeStrength: float, shakeDuration: float):
+	var originalPosition = camera.position
+	var elapsedTime = 0
+	while elapsedTime < shakeDuration:
+		camera.position += Vector3(
+			randf_range(-shakeStrength, shakeStrength),
+			randf_range(-shakeStrength, shakeStrength),
+			0
+		)
+		await get_tree().create_timer(0.02).timeout
+		elapsedTime += 0.02
+	camera.position = originalPosition
