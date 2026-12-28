@@ -6,6 +6,19 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5uy6h"]
 radius = 0.49017334
 height = 0.9803467
+
+[sub_resource type="BoxMesh" id="BoxMesh_c4w8v"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xwavj"]
+albedo_texture = ExtResource("2_4ra3w")
+metallic = 0.4
+metallic_specular = 0.36
+roughness = 0.45
+ao_light_affect = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_md0e3"]
+albedo_color = Color(1, 0, 0, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_sar82"]
 material = SubResource("StandardMaterial3D_md0e3")
 
