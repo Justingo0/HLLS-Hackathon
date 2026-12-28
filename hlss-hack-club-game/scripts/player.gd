@@ -19,8 +19,11 @@ const tiltLimit = 60
 @onready var hitbox = false
 var canSlash = true
 var slashCount = 0
-var damage = 30
-
+var slashDamage = 30
+# Gun variables + timers ⬇
+@onready var fireCooldown = $Gun/fireCooldown
+const gunDamage = 25
+@export var bullet:PackedScene
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -63,6 +66,9 @@ func _physics_process(delta: float) -> void:
 		inDash = true
 		dashTimer.start()
 
+	if Input.is_action_just_pressed("secondary"):
+		fire(direction)
+
 	move_and_slide()
 	
 func slash():
@@ -90,7 +96,7 @@ func _on_slash_cooldown_timeout() -> void:
 
 func _on_sword_body_entered(body: Node3D) -> void:
 	if hitbox and body.is_in_group("enemy"):
-		body.takeDamage(damage)
+		body.takeDamage(slashDamage)
 		shakeCamera(0.06, 0.1)
 
 func shakeCamera(shakeStrength: float, shakeDuration: float):
@@ -105,3 +111,13 @@ func shakeCamera(shakeStrength: float, shakeDuration: float):
 		await get_tree().create_timer(0.02).timeout
 		elapsedTime += 0.02
 	camera.position = originalPosition
+
+func _on_dash_timer_timeout() -> void:
+	inDash = false
+
+func fire(direction: Vector3):
+	var newBullet = bullet.instantiate()
+	get_tree().current_scene.add_child(newBullet)
+	newBullet.global_position = global_position
+	newBullet.rotation.y = rotation.y
+	newBullet.velocity =  direction * 50
