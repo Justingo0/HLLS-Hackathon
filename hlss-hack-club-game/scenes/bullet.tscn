@@ -55,3 +55,30 @@ collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_mkf8s")
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1556354750]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("SphereMesh_l5glv")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=539662693]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.04631041, 0, 0)
+mesh = SubResource("SphereMesh_h1aey")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=913451322]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -0.14887765, 0, 0)
+mesh = SubResource("SphereMesh_mkf8s")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=349577419]
+transform = Transform3D(0.5, 0, 0, 0, -4.371139e-08, 0.5, 0, -1, -2.1855694e-08, -0.14887765, 0, 0)
+mesh = SubResource("SphereMesh_mkf8s")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=1298532521]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -0.15408865, 0, 0)
+mesh = SubResource("CylinderMesh_sar82")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1682157861]
+transform = Transform3D(-0.025, 2.1855695e-09, 0, -2.1855695e-09, -0.025, 0, 0, 0, 0.025, -0.2518107, 0, 0)
+process_material = SubResource("ParticleProcessMaterial_mkf8s")
+draw_pass_1 = SubResource("CapsuleMesh_h1aey")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1890285963]
+shape = SubResource("SphereShape3D_pfrxy")
