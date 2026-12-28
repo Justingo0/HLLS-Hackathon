@@ -51,3 +51,6 @@ func _on_combo_timer_timeout() -> void:
 
 func _on_slash_cooldown_timeout() -> void:
 	canSlash = true
+
+func takeDamage(damage: int):
+	print("ahh I took " + str(damage) + " damage")
