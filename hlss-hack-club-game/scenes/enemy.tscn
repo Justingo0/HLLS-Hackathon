@@ -17,7 +17,7 @@ roughness = 0.45
 ao_light_affect = 0.1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_md0e3"]
-albedo_color = Color(1, 0, 0, 1)
+albedo_color = Color(0.9999991, 0.041483484, 0.015408194, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_sar82"]
 material = SubResource("StandardMaterial3D_md0e3")
@@ -230,6 +230,7 @@ mesh = SubResource("BoxMesh_c4w8v")
 surface_material_override/0 = SubResource("StandardMaterial3D_xwavj")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=116294921]
+visible = false
 mesh = SubResource("BoxMesh_sar82")
 
 [node name="Sword" type="Area3D" parent="." unique_id=851575467]
