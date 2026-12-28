@@ -72,3 +72,15 @@ func flash(duration: float):
 		await get_tree().create_timer(timeStep).timeout
 		flashMesh.visible = false
 		timeElapsed += timeStep * 2
+
+func _on_body_body_entered(body: Node3D) -> void:
+	print("I'm being touched")
+	if body.is_in_group("bullet"):
+		if !invincible:
+			invincible = true
+			invincibilityTimer.start()
+			body.queue_free()
+			flash(0.3)
+			health -= 30
+			if health <= 0:
+				die()
