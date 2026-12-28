@@ -3,9 +3,10 @@
 [ext_resource type="Script" uid="uid://cxhljx14ry60x" path="res://scripts/test_scene/test_scene.gd" id="1_1x7oe"]
 [ext_resource type="PackedScene" uid="uid://cmnh5lcmbrmt3" path="res://scenes/player.tscn" id="2_mndh0"]
 [ext_resource type="PackedScene" uid="uid://dspawv6kb4e3s" path="res://scenes/enemy.tscn" id="3_1x7oe"]
+[ext_resource type="PackedScene" uid="uid://bkybul87u11em" path="res://scenes/spawner.tscn" id="4_l4ihe"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sar82"]
-size = Vector3(1, 1, 0.16847229)
+size = Vector3(1, 1, 0.01209259)
 
 [sub_resource type="QuadMesh" id="QuadMesh_pje2h"]
 
@@ -33,10 +34,10 @@ grow_amount = -7.033
 script = ExtResource("1_1x7oe")
 
 [node name="Floor" type="StaticBody3D" parent="." unique_id=1147501477]
-transform = Transform3D(6.2249994, 0, 0, 0, -2.7210336e-07, 6.2249994, 0, -6.2249994, -2.7210336e-07, 0, -1.7592828, 0)
+transform = Transform3D(37.8, 0, 0, 0, -1.6522904e-06, 37.8, 0, -37.8, -1.6522904e-06, 0, -1.7592828, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=757499977]
-transform = Transform3D(0.9999998, 0, 0, 0, 0.9999998, -2.4868996e-14, 0, 2.4868996e-14, 0.9999998, -0.0007593391, -8.839685e-05, -0.009090573)
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, -2.4868996e-14, 0, 2.4868996e-14, 0.99999976, -0.0007593391, -8.83936e-05, -0.0056972653)
 shape = SubResource("BoxShape3D_sar82")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="Floor" unique_id=1250071841]
@@ -65,6 +66,6 @@ surface_material_override/0 = SubResource("StandardMaterial3D_qqjng")
 [node name="ThirdPerson(MoveToTop)" type="Camera3D" parent="." unique_id=1825097092]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 5)
 
-[node name="Enemy" parent="." unique_id=1327432606 node_paths=PackedStringArray("target") instance=ExtResource("3_1x7oe")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0279512, 0, -2.1769226)
+[node name="Spawner" parent="." unique_id=116221879 node_paths=PackedStringArray("target") instance=ExtResource("4_l4ihe")]
+enemy = ExtResource("3_1x7oe")
 target = NodePath("../Player")
