@@ -1,16 +1,21 @@
 extends CharacterBody3D
-
-var canSlash = true
-@onready var slashCooldown = $Sword/slashCooldown
-@onready var comboTimer = $Sword/comboTimer
-@onready var animationPlayer = $Sword/AnimationPlayer
+# Movement stuff ⬇
 @onready var camera = $Camera3D
-@onready var sword = $Sword
-var slashCount = 0
 const speed = 5.0
 const JUMP_VELOCITY = 4.5
 const mouseSensitivity = 0.003
 const tiltLimit = 60
+# Children nodes ⬇
+@onready var sword = $Sword
+@onready var animationPlayer = $Sword/AnimationPlayer
+# Timers ⬇
+@onready var hitboxTimer = $Sword/hitboxTimer
+@onready var slashCooldown = $Sword/slashCooldown
+@onready var comboTimer = $Sword/comboTimer
+# Variables relating to sword ⬇
+var canSlash = true
+var slashCount = 0
+
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -56,6 +61,7 @@ func slash():
 	comboTimer.start()
 	slashCooldown.start()
 	canSlash = false
+	hitbox = true
 
 func _on_combo_timer_timeout() -> void:
 	slashCount -= 1
