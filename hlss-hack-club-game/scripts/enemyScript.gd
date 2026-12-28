@@ -1,5 +1,6 @@
 extends CharacterBody3D
 
+@onready var flashMesh = $flashMesh
 var canSlash = true
 @onready var invincibilityTimer = $Sword/invincibilityTimer
 var invincible = false
@@ -61,3 +62,13 @@ func _on_invincibility_timer_timeout() -> void:
 
 func die():
 	queue_free()
+
+func flash(duration: float):
+	var timeElapsed = 0.0
+	var timeStep = 0.04
+	while timeElapsed < duration:
+		await get_tree().create_timer(timeStep).timeout
+		flashMesh.visible = true
+		await get_tree().create_timer(timeStep).timeout
+		flashMesh.visible = false
+		timeElapsed += timeStep * 2
