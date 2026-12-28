@@ -248,3 +248,8 @@ libraries/ = SubResource("AnimationLibrary_ipns3")
 
 [node name="slashCooldown" type="Timer" parent="Sword" unique_id=378214423]
 wait_time = 0.3
+
+[node name="invincibilityTimer" type="Timer" parent="Sword" unique_id=858658396]
+wait_time = 0.15
+
+[connection signal="timeout" from="Sword/invincibilityTimer" to="." method="_on_invincibility_timer_timeout"]

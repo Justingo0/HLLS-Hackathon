@@ -1,6 +1,8 @@
 extends CharacterBody3D
 
 var canSlash = true
+@onready var invincibilityTimer = $Sword/invincibilityTimer
+var invincible = false
 @onready var slashCooldown = $Sword/slashCooldown
 @onready var animationPlayer = $Sword/AnimationPlayer
 @onready var camera = $Camera3D
@@ -45,10 +47,17 @@ func _on_slash_cooldown_timeout() -> void:
 	canSlash = true
 
 func takeDamage(damage: int):
-	knockback = -transform.basis.z * 10.0
-	health -= 30
-	if health <= 0:
-		die()
+	if !invincible:
+		invincible = true
+		invincibilityTimer.start()
+		flash(0.3)
+		knockback = -transform.basis.z * 10.0
+		health -= 30
+		if health <= 0:
+			die()
+
+func _on_invincibility_timer_timeout() -> void:
+	invincible = false
 
 func die():
 	queue_free()
