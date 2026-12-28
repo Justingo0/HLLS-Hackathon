@@ -44,6 +44,10 @@ settings/directional_shadow/16_bits=true
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[global_group]
+
+enemy=""
+
 [input]
 
 key_quote_left={
