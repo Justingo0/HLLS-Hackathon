@@ -21,10 +21,6 @@ func _physics_process(delta: float) -> void:
 	var targetDirection = target.global_position - global_position
 	rotation.y = atan2(-targetDirection.x, -targetDirection.z)
 
-	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var dir = Input.get_vector("left", "right", "forward", "backward")
