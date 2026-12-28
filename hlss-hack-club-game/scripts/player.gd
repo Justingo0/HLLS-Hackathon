@@ -5,16 +5,18 @@ const speed = 5.0
 const JUMP_VELOCITY = 4.5
 const mouseSensitivity = 0.003
 const tiltLimit = 60
-# Children nodes ⬇
+# Sword nodes ⬇
 @onready var sword = $Sword
 @onready var animationPlayer = $Sword/AnimationPlayer
-# Timers ⬇
+# Sword timers ⬇
 @onready var hitboxTimer = $Sword/hitboxTimer
 @onready var slashCooldown = $Sword/slashCooldown
 @onready var comboTimer = $Sword/comboTimer
 # Variables relating to sword ⬇
+@onready var hitbox = false
 var canSlash = true
 var slashCount = 0
+var damage = 30
 
 
 func _ready() -> void:
@@ -71,3 +73,7 @@ func _on_combo_timer_timeout() -> void:
 
 func _on_slash_cooldown_timeout() -> void:
 	canSlash = true
+
+func _on_sword_body_entered(body: Node3D) -> void:
+	if canSlash and body.is_in_group("enemy"):
+		body.takeDamage(damage)
