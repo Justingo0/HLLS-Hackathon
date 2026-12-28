@@ -7,9 +7,9 @@ var game_name:String = "GameManager.game_name";
 var display_refresh_rate:float = 0;
 var music_player:AudioStreamPlayer;
 var main_menu_music;
-var master_volume:float = 23113243;
-var music_volume:float = 21321;
-var sfx_volume:float = 84732987;
+var master_volume:float = 0;
+var music_volume:float = 0;
+var sfx_volume:float = 0;
 var exit_game_tscn:PackedScene;
 
 # Player
