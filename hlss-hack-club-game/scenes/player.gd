@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+var canSlash = true
+@onready var slashCooldown = $Sword/slashCooldown
 @onready var comboTimer = $Sword/comboTimer
 @onready var animationPlayer = $Sword/AnimationPlayer
 @onready var camera = $Camera3D
@@ -47,13 +49,19 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 func slash():
+	if !canSlash: return
 	animationPlayer.play("slash" + str(slashCount % 3))
 	print("slash" + str(slashCount % 3))
 	slashCount += 1
 	comboTimer.start()
+	slashCooldown.start()
+	canSlash = false
 
 func _on_combo_timer_timeout() -> void:
 	slashCount -= 1
 	animationPlayer.play("slashReturn" + str(slashCount % 3))
 	print("slashReturn" + str(slashCount % 3))
 	slashCount = 0
+
+func _on_slash_cooldown_timeout() -> void:
+	canSlash = true
