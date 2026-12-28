@@ -67,7 +67,7 @@ func _physics_process(delta: float) -> void:
 		dashTimer.start()
 
 	if Input.is_action_just_pressed("secondary"):
-		fire(direction)
+		fire()
 
 	move_and_slide()
 	
@@ -116,9 +116,10 @@ func shakeCamera(shakeStrength: float, shakeDuration: float):
 func _on_dash_timer_timeout() -> void:
 	inDash = false
 
-func fire(direction: Vector3):
+func fire():
+	var dir = -global_transform.basis.z
 	var newBullet = bullet.instantiate()
 	get_tree().current_scene.add_child(newBullet)
 	newBullet.global_position = global_position
-	newBullet.rotation.y = rotation.y
-	newBullet.velocity =  direction * 50
+	newBullet.rotation.y = rotation.y + 90
+	newBullet.velocity = dir * 15
