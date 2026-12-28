@@ -9,6 +9,7 @@ var canSlash = true
 const speed = 3.0
 const JUMP_VELOCITY = 4.5
 const tiltLimit = 60
+var health = 100
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -39,4 +40,9 @@ func _on_slash_cooldown_timeout() -> void:
 	canSlash = true
 
 func takeDamage(damage: int):
-	print("ahh I took " + str(damage) + " damage")
+	health -= 30
+	if health <= 0:
+		die()
+
+func die():
+	queue_free()
