@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://2mpxdb1tresf"]
+
+[ext_resource type="Script" uid="uid://cghwumxlu5wpm" path="res://scripts/UI/settings_menu/header.gd" id="1_brmjm"]
+[ext_resource type="Script" uid="uid://d3t1pxuiwl76k" path="res://scripts/UI/settings_menu/volume_slide.gd" id="2_ah1ud"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_brmjm"]
+font_size = 77
+
+[sub_resource type="LabelSettings" id="LabelSettings_ah1ud"]
+font_size = 63
+
+[node name="Control" type="Control" unique_id=1178282536]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -12.0
+offset_top = -24.0
+offset_right = -12.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="header" type="Label" parent="." unique_id=1999645897]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -395.5
+offset_right = 395.5
+offset_bottom = 106.0
+grow_horizontal = 2
+text = "settingsMenu.header"
+label_settings = SubResource("LabelSettings_brmjm")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("1_brmjm")
+
+[node name="Volume" type="Label" parent="." unique_id=250205389]
+layout_mode = 0
+offset_left = 121.0
+offset_top = 150.0
+offset_right = 1049.0
+offset_bottom = 389.0
+text = "Volume"
+label_settings = SubResource("LabelSettings_ah1ud")
+horizontal_alignment = 1
+
+[node name="MusicVolume" type="Label" parent="Volume" unique_id=885716196]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.0
+offset_top = -11.5
+offset_right = 23.0
+offset_bottom = 59.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Music"
+
+[node name="Slider" type="HSlider" parent="Volume/MusicVolume" unique_id=2017354824]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -53.0
+offset_top = -25.0
+offset_right = 53.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("2_ah1ud")
+
+[connection signal="drag_ended" from="Volume/MusicVolume/Slider" to="Volume/MusicVolume/Slider" method="_on_drag_ended"]
+[connection signal="value_changed" from="Volume/MusicVolume/Slider" to="Volume/MusicVolume/Slider" method="_on_value_changed"]

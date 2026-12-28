@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dooe87vdkybor" path="res://scripts/UI/main_menu/main_menu.gd" id="1_yonvy"]
 [ext_resource type="Script" uid="uid://bkt35m8uh0yuj" path="res://scripts/UI/main_menu/main_menu_text.gd" id="2_e2p27"]
 [ext_resource type="Script" uid="uid://wvsthxpdgyq5" path="res://scripts/UI/main_menu/playbutton.gd" id="4_tfcbk"]
+[ext_resource type="Script" uid="uid://i2mr5kcpg4gs" path="res://scripts/UI/main_menu/settingsbuttonidklolpleasehelpme.gd" id="6_ngj32"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_pje2h"]
 font_size = 64
@@ -60,4 +61,15 @@ text = "play
 "
 script = ExtResource("4_tfcbk")
 
+[node name="SettingsButton" type="Button" parent="." unique_id=955740840]
+layout_mode = 0
+offset_left = 211.0
+offset_top = 338.0
+offset_right = 446.0
+offset_bottom = 396.0
+text = "settings
+"
+script = ExtResource("6_ngj32")
+
 [connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
+[connection signal="pressed" from="SettingsButton" to="SettingsButton" method="_on_pressed"]

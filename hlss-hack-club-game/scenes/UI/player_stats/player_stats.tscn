@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://enf0g5kb55y3"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ah1ud"]
+font_size = 77
+font_color = Color(1, 0.16862746, 0.11764706, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_qi2kw"]
+font_size = 30
+font_color = Color(1, 0.16862746, 0.11764706, 1)
+
+[node name="Control" type="Control" unique_id=2028631417]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HealthBox" type="Label" parent="." unique_id=662924886]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 524.0
+offset_right = 156.0
+offset_bottom = 630.0
+text = "000"
+label_settings = SubResource("LabelSettings_ah1ud")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HealthLabel" type="Label" parent="." unique_id=1905400976]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 509.0
+offset_right = 135.0
+offset_bottom = 551.0
+text = "Health"
+label_settings = SubResource("LabelSettings_qi2kw")
+horizontal_alignment = 1
+vertical_alignment = 1

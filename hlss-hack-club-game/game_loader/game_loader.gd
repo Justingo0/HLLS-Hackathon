@@ -15,10 +15,12 @@ func strToBool(str:String):
 func load_data() -> void:
 	print("game_loader:\tLoading config...");
 	
+	# This is commented because it explodes the entire game
 	#GameManager.godmode = strToBool(Files.config_get("godmode"));
 	#GameManager.debug_enabled = strToBool(Files.config_get("debug"));
+	
 	if GameManager.godmode:
-		print("God mode is on!");
+		print("game_loader:\tGod mode is on!");
 
 	GameManager.sleep(0.25); #makes the loading screen not look stupid
 
@@ -32,7 +34,21 @@ func load_data() -> void:
 	GameManager.attack_bind = Files.config_get("attack_bind");
 	GameManager.reload_bind = Files.config_get("reload_bind");
 	GameManager.interact_bind = Files.config_get("interact_bind");
+<<<<<<< Updated upstream
 	
+=======
+	GameManager.music_volume = Files.config_get("music_volume");
+	GameManager.sfx_volume = Files.config_get("sfx_volume");
+
+	GameManager.music_volume = GameManager.music_volume / 100.0;
+	GameManager.sfx_volume = GameManager.sfx_volume / 100.0;
+	GameManager.console_open = false;
+
+	GameManager.init(); # everything is loaded, then initialise the gamemanager.
+
+	GameManager.music_player.volume_db = linear_to_db(GameManager.music_volume);
+
+>>>>>>> Stashed changes
 	print("game_loader:\tInitializing Random");
 	Random.init();
 	

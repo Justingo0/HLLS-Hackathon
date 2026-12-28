@@ -1,10 +1,10 @@
 function gprint(string)
-    print("configloader:\t" .. string);
+    print("files:\t" .. string);
 end
 
 function readFile(path) -- simple wrapper function for reading from kv
     if string == nil or path == nil then
-        gprint("readFile(): Not enough arguments");
+        gprint("Not enough arguments");
         return "nil";
     end
     local file = assert(io.open(path, "r"));
@@ -18,7 +18,7 @@ end
 
 function writeFile(path, data) -- simple wrapper function for writing to kv
     if string == nil or path == nil then
-        gprint("writeFile(): Not enough arguments");
+        gprint("Not enough arguments");
         return "nil";
     end
     local file, err = io.open(path, "w");
