@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bye8c4oenhn14" path="res://assets/images/debug_cube_texture.png" id="1_g2els"]
 [ext_resource type="Script" uid="uid://bpxeiinbvrtlg" path="res://scripts/player.gd" id="1_qhqgy"]
+[ext_resource type="PackedScene" uid="uid://d2i2lxj3moroh" path="res://scenes/bullet.tscn" id="2_qhqgy"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sar82"]
 radius = 0.49017334
@@ -232,6 +233,7 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_dqkch"]
 _data = {
 &"RESET": SubResource("Animation_g2els"),
+&"gunshot": SubResource("Animation_ur7pv"),
 &"slash0": SubResource("Animation_qhqgy"),
 &"slash1": SubResource("Animation_dqkch"),
 &"slash2": SubResource("Animation_qlg0r"),
@@ -240,8 +242,13 @@ _data = {
 &"slashReturn2": SubResource("Animation_smehm")
 }
 
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_y4r1p"]
+radius = 0.104003906
+height = 0.8088379
+
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=577467065]
 script = ExtResource("1_qhqgy")
+bullet = ExtResource("2_qhqgy")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=267663912]
 shape = SubResource("CapsuleShape3D_sar82")
@@ -275,10 +282,30 @@ wait_time = 0.3
 [node name="hitboxTimer" type="Timer" parent="Sword" unique_id=1902908937]
 wait_time = 0.15
 
+[node name="Gun" type="Area3D" parent="." unique_id=280430511]
+transform = Transform3D(-0.7364295, 0.4759461, -0.48077798, 6.150428e-08, 0.7106689, 0.7035267, 0.676515, 0.5180975, -0.5233574, -0.175, 0, -0.23)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Gun" unique_id=1280971706]
+transform = Transform3D(0.9997922, 0.020098556, -0.004648313, -0.00607422, 0.07149438, -0.99742323, -0.01971454, 0.9972396, 0.071601346, -0.0056762695, -0.011296824, 0.52828676)
+mesh = SubResource("CapsuleMesh_y4r1p")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Gun" unique_id=1437594811]
+libraries/ = SubResource("AnimationLibrary_dqkch")
+
+[node name="fireCooldown" type="Timer" parent="Gun" unique_id=1781863380]
+wait_time = 0.3
+
 [node name="Camera3D" type="Camera3D" parent="." unique_id=353773427]
 transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 0, 0.40830612, 0.0680182)
+
+[node name="dashTimer" type="Timer" parent="." unique_id=919911522]
+wait_time = 0.15
+one_shot = true
 
 [connection signal="body_entered" from="Sword" to="." method="_on_sword_body_entered"]
 [connection signal="timeout" from="Sword/comboTimer" to="." method="_on_combo_timer_timeout"]
 [connection signal="timeout" from="Sword/slashCooldown" to="." method="_on_slash_cooldown_timeout"]
 [connection signal="timeout" from="Sword/hitboxTimer" to="." method="_on_hitbox_timer_timeout"]
+[connection signal="body_entered" from="Gun" to="." method="_on_sword_body_entered"]
+[connection signal="timeout" from="Gun/fireCooldown" to="." method="_on_slash_cooldown_timeout"]
+[connection signal="timeout" from="dashTimer" to="." method="_on_dash_timer_timeout"]
