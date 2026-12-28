@@ -73,8 +73,7 @@ func _physics_process(delta: float) -> void:
 	
 func slash():
 	if !canSlash: return
-	animationPlayer.play("slash" + str(slashCount % 3))
-	print("slash" + str(slashCount % 3))
+	animationPlayer.play("slash" + str(slashCount % 4))
 	slashCount += 1
 	comboTimer.start()
 	slashCooldown.start()
@@ -84,8 +83,10 @@ func slash():
 
 func _on_combo_timer_timeout() -> void:
 	slashCount -= 1
-	animationPlayer.play("slashReturn" + str(slashCount % 3))
-	print("slashReturn" + str(slashCount % 3))
+	if slashCount == 3:
+		slashCount = 0
+		return
+	animationPlayer.play("slashReturn" + str(slashCount % 4))
 	slashCount = 0
 
 func _on_hitbox_timer_timeout() -> void:
