@@ -1,8 +1,11 @@
 extends CharacterBody3D
 # Movement stuff ⬇
 @onready var camera = $Camera3D
+@onready var dashTimer = $dashTimer
+@onready var inDash = false
 const speed = 5.0
-const JUMP_VELOCITY = 4.5
+const dashSpeed = 35.0
+const JUMP_VELOCITY = 6.5
 const mouseSensitivity = 0.003
 const tiltLimit = 60
 # Sword nodes ⬇
@@ -44,15 +47,22 @@ func _physics_process(delta: float) -> void:
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var dir = Input.get_vector("left", "right", "forward", "backward")
 	var direction := (transform.basis * Vector3(dir.x, 0, dir.y)).normalized()
-	if direction:
+	if direction and not inDash:
 		velocity.x = direction.x * speed
 		velocity.z = direction.z * speed
-	else:
+	elif not inDash:
 		velocity.x = 0
 		velocity.z = 0
 	
 	if Input.is_action_just_pressed("attack"):
 		slash()
+	
+	if Input.is_action_just_pressed("dash"):
+		velocity.x = direction.x * dashSpeed
+		velocity.z = direction.z * dashSpeed
+		inDash = true
+		dashTimer.start()
+
 	move_and_slide()
 	
 func slash():
