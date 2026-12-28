@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://d2i2lxj3moroh"]
+
+[ext_resource type="Script" uid="uid://bqkdbr4kuhesf" path="res://scripts/bulletScript.gd" id="1_mkf8s"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eoqba"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_l5glv"]
+material = SubResource("StandardMaterial3D_eoqba")
+radius = 0.1
+height = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mkf8s"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_h1aey"]
+material = SubResource("StandardMaterial3D_mkf8s")
+radius = 0.1
+height = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y25gk"]
+albedo_color = Color(1, 1, 0.011764706, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_mkf8s"]
+material = SubResource("StandardMaterial3D_y25gk")
+radius = 0.1
+height = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l5glv"]
+albedo_color = Color(0.50735986, 0.44921494, 0.4208297, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sar82"]
+material = SubResource("StandardMaterial3D_l5glv")
+top_radius = 0.03
+bottom_radius = 0.07
+height = 0.2
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mkf8s"]
+spread = 20.0
+initial_velocity_min = 46.149998
+initial_velocity_max = 46.149998
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h1aey"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_h1aey"]
+material = SubResource("StandardMaterial3D_h1aey")
+radius = 0.05
+height = 0.1
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pfrxy"]
+radius = 0.12523723
+
+[node name="Bullet" type="CharacterBody3D" unique_id=998524278 groups=["bullet"]]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_mkf8s")
+
