@@ -31,9 +31,6 @@ grow_amount = -7.033
 [node name="TestScene_tscn" type="Node3D" unique_id=287266946]
 script = ExtResource("1_1x7oe")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1308277103]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.038987875, 0.33588928, 2.616346)
-
 [node name="Floor" type="StaticBody3D" parent="." unique_id=1147501477]
 transform = Transform3D(6.2249994, 0, 0, 0, -2.7210336e-07, 6.2249994, 0, -6.2249994, -2.7210336e-07, 0, -1.7592828, 0)
 
@@ -63,3 +60,6 @@ mesh = SubResource("CapsuleMesh_pje2h")
 surface_material_override/0 = SubResource("StandardMaterial3D_qqjng")
 
 [node name="CharacterBody3D" parent="." unique_id=577467065 instance=ExtResource("2_mndh0")]
+
+[node name="ThirdPerson(MoveToTop)" type="Camera3D" parent="." unique_id=1825097092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 5)
