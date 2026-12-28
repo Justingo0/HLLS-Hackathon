@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cmnh5lcmbrmt3"]
 
 [ext_resource type="Texture2D" uid="uid://bye8c4oenhn14" path="res://assets/images/debug_cube_texture.png" id="1_g2els"]
-[ext_resource type="Script" uid="uid://bpxeiinbvrtlg" path="res://scenes/player.gd" id="1_qhqgy"]
+[ext_resource type="Script" uid="uid://bpxeiinbvrtlg" path="res://scripts/player.gd" id="1_qhqgy"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sar82"]
 radius = 0.49017334
