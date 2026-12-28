@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bkybul87u11em"]
+
+[ext_resource type="Script" uid="uid://l4hd7644wbbn" path="res://scripts/spawner.gd" id="1_2vbf6"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sar82"]
+height = 0.5897217
+
+[node name="Spawner" type="Node3D" unique_id=116221879]
+script = ExtResource("1_2vbf6")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=516704148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016052246, 0)
+mesh = SubResource("CylinderMesh_sar82")
+
+[node name="spawnTimer" type="Timer" parent="." unique_id=1098994151]
+wait_time = 3.0
+autostart = true
+
+[connection signal="timeout" from="spawnTimer" to="." method="_on_spawn_timer_timeout"]
