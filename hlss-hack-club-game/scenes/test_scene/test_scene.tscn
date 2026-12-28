@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cxhljx14ry60x" path="res://scripts/test_scene/test_scene.gd" id="1_1x7oe"]
 [ext_resource type="PackedScene" uid="uid://cmnh5lcmbrmt3" path="res://scenes/player.tscn" id="2_mndh0"]
+[ext_resource type="PackedScene" uid="uid://dspawv6kb4e3s" path="res://scenes/enemy.tscn" id="3_1x7oe"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sar82"]
 size = Vector3(1, 1, 0.16847229)
@@ -59,7 +60,11 @@ gi_mode = 0
 mesh = SubResource("CapsuleMesh_pje2h")
 surface_material_override/0 = SubResource("StandardMaterial3D_qqjng")
 
-[node name="CharacterBody3D" parent="." unique_id=577467065 instance=ExtResource("2_mndh0")]
+[node name="Player" parent="." unique_id=577467065 instance=ExtResource("2_mndh0")]
 
 [node name="ThirdPerson(MoveToTop)" type="Camera3D" parent="." unique_id=1825097092]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 5)
+
+[node name="Enemy" parent="." unique_id=1327432606 node_paths=PackedStringArray("target") instance=ExtResource("3_1x7oe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0279512, 0, -2.1769226)
+target = NodePath("../Player")
