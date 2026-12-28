@@ -1,9 +1,23 @@
 extends CharacterBody3D
 
 
+@onready var camera = $Camera3D
 const speed = 5.0
 const JUMP_VELOCITY = 4.5
+const mouseSensitivity = 0.003
+const tiltLimit = 60
 
+func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		rotation.y += -event.relative.x * mouseSensitivity
+		camera.rotation.x = clampf(
+			camera.rotation.x - event.relative.y * mouseSensitivity,
+			-deg_to_rad(tiltLimit),
+			deg_to_rad(tiltLimit)
+		)
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
