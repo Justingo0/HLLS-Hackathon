@@ -219,6 +219,8 @@ _data = {
 &"slashReturn2": SubResource("Animation_smehm")
 }
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_sar82"]
+
 [node name="Enemy" type="CharacterBody3D" unique_id=1327432606 groups=["enemy"]]
 script = ExtResource("1_md0e3")
 
@@ -253,4 +255,12 @@ wait_time = 0.3
 [node name="invincibilityTimer" type="Timer" parent="Sword" unique_id=858658396]
 wait_time = 0.15
 
+[node name="body" type="Area3D" parent="." unique_id=316553710]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="body" unique_id=1186029717]
+shape = SubResource("BoxShape3D_sar82")
+
 [connection signal="timeout" from="Sword/invincibilityTimer" to="." method="_on_invincibility_timer_timeout"]
+[connection signal="body_entered" from="body" to="." method="_on_body_body_entered"]
