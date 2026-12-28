@@ -20,20 +20,10 @@ func _physics_process(delta: float) -> void:
 
 	var targetDirection = target.global_position - global_position
 	rotation.y = atan2(-targetDirection.x, -targetDirection.z)
-
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var dir = Input.get_vector("left", "right", "forward", "backward")
-	var direction := (transform.basis * Vector3(dir.x, 0, dir.y)).normalized()
-	if direction:
-		velocity.x = direction.x * speed
-		velocity.z = direction.z * speed
-	else:
-		velocity.x = 0
-		velocity.z = 0
 	
-	if Input.is_action_just_pressed("attack"):
-		slash()
+	velocity.x = -transform.basis.z.x * speed
+	velocity.z = -transform.basis.z.z * speed
+	
 	move_and_slide()
 	
 func slash():
