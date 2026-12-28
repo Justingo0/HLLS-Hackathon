@@ -9,6 +9,7 @@ var canSlash = true
 const speed = 3.0
 const JUMP_VELOCITY = 4.5
 const tiltLimit = 60
+var knockback = Vector3.ZERO
 var health = 100
 
 func _ready() -> void:
@@ -22,8 +23,12 @@ func _physics_process(delta: float) -> void:
 	var targetDirection = target.global_position - global_position
 	rotation.y = atan2(-targetDirection.x, -targetDirection.z)
 	
-	velocity.x = -transform.basis.z.x * speed
-	velocity.z = -transform.basis.z.z * speed
+	
+	
+	velocity.x = -transform.basis.z.x * speed + -knockback.x
+	velocity.z = -transform.basis.z.z * speed + -knockback.z
+	
+	knockback = knockback.lerp(Vector3.ZERO, 2 * delta)
 	
 	move_and_slide()
 	
@@ -40,6 +45,7 @@ func _on_slash_cooldown_timeout() -> void:
 	canSlash = true
 
 func takeDamage(damage: int):
+	knockback = -transform.basis.z * 10.0
 	health -= 30
 	if health <= 0:
 		die()
