@@ -1,0 +1,237 @@
+[gd_scene format=3 uid="uid://dspawv6kb4e3s"]
+
+[ext_resource type="Script" uid="uid://clpmyhlvrwtny" path="res://scripts/enemyScript.gd" id="1_md0e3"]
+[ext_resource type="Texture2D" uid="uid://bye8c4oenhn14" path="res://assets/images/debug_cube_texture.png" id="2_4ra3w"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5uy6h"]
+radius = 0.49017334
+height = 0.9803467
+[sub_resource type="BoxMesh" id="BoxMesh_sar82"]
+material = SubResource("StandardMaterial3D_md0e3")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nenq2"]
+radius = 0.4144287
+height = 1.9642334
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_md484"]
+radius = 0.2
+
+[sub_resource type="Animation" id="Animation_g2els"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.78034776, -2.3985732, 8.654417e-08)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.175, 0, -0.23)]
+}
+
+[sub_resource type="Animation" id="Animation_qhqgy"]
+resource_name = "slash0"
+length = 1.1333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 0.16666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.34382987, -1.5882496, 0.11170107), Vector3(0.4223697, -4.988151, 0.5794493)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.175, 0, -0.23)]
+}
+
+[sub_resource type="Animation" id="Animation_dqkch"]
+resource_name = "slash1"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.26666665),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.18675023, -4.3982296, -0.5078908), Vector3(0.027925268, -2.7122416, 1.1362094), Vector3(-1.1746066, -1.4590952, 0.0052359877)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.13333334, 0.27100796),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.71721816, 0.1276505, 0.98820555)]
+}
+
+[sub_resource type="Animation" id="Animation_qlg0r"]
+resource_name = "slash2"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666669),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-1.5358897, 0, 0), Vector3(-4.790929, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.175, 0, -0.23)]
+}
+
+[sub_resource type="Animation" id="Animation_tuyoq"]
+resource_name = "slashReturn0"
+length = 1.1333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.03333333, 0.100000024),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.4223697, -4.988151, 0.5794493), Vector3(-0.34382987, -1.5882496, 0.11170107)]
+}
+
+[sub_resource type="Animation" id="Animation_fjrip"]
+resource_name = "slashReturn1"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.1, 0.16666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.7889625, -4.003785, -0.33859387), Vector3(-0.40142572, -4.003785, -0.33859387), Vector3(0.47996554, -2.3457224, 1.1362094), Vector3(-0.34382987, -1.5882496, 0.11170107)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.033333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0.128, 0.988), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_smehm"]
+resource_name = "slashReturn2"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.03333333, 0.13228264, 0.13333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-4.729842, 0, 0), Vector3(-0.34382987, -1.5882496, 0.11170107), Vector3(-0.34382987, -1.5882496, -0.027925268)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(-0.03333333),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.175, 0, -0.23)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ipns3"]
+_data = {
+&"RESET": SubResource("Animation_g2els"),
+&"slash0": SubResource("Animation_qhqgy"),
+&"slash1": SubResource("Animation_dqkch"),
+&"slash2": SubResource("Animation_qlg0r"),
+&"slashReturn0": SubResource("Animation_tuyoq"),
+&"slashReturn1": SubResource("Animation_fjrip"),
+&"slashReturn2": SubResource("Animation_smehm")
+}
+
+[node name="Enemy" type="CharacterBody3D" unique_id=1327432606]
+script = ExtResource("1_md0e3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1893391735]
+shape = SubResource("CapsuleShape3D_5uy6h")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=157871826]
+mesh = SubResource("BoxMesh_c4w8v")
+surface_material_override/0 = SubResource("StandardMaterial3D_xwavj")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=116294921]
+mesh = SubResource("BoxMesh_sar82")
+
+[node name="Sword" type="Area3D" parent="." unique_id=851575467]
+transform = Transform3D(-0.7364292, 0.47594598, -0.4807778, 6.150426e-08, 0.71066874, 0.70352644, 0.67651474, 0.5180974, -0.5233572, -0.175, 0, -0.23)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sword" unique_id=949374211]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -5.0410563e-08, 1.1532593)
+shape = SubResource("CapsuleShape3D_nenq2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Sword" unique_id=1359865344]
+transform = Transform3D(0.9999792, 0.004521325, -0.0045934245, -0.0045665577, -0.0059307995, -0.9999722, -0.004548464, 0.9999722, -0.0059099887, 5.9604645e-08, -5.9604645e-08, 1.1233275)
+mesh = SubResource("CapsuleMesh_md484")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sword" unique_id=346800956]
+libraries/ = SubResource("AnimationLibrary_ipns3")
+
+[node name="slashCooldown" type="Timer" parent="Sword" unique_id=378214423]
+wait_time = 0.3
