@@ -10,13 +10,11 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("key_quote_left"):
 		GameManager.console_open = !GameManager.console_open ;
 		
-	if GameManager.console_open == false:
-		return;
-		
 	if GameManager.console_open and visible == false:
 		print("Started interactive shell");
 		ShellOutputStr = "Type \"help\" for a list of commands.\n";
 		show();
+		
 	if GameManager.console_open == false and visible == true:
 		print("Exited interactive shell");
 		ShellOutputStr = "";

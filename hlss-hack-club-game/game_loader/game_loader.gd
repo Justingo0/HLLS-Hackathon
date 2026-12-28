@@ -20,7 +20,7 @@ func load_data() -> void:
 	if GameManager.godmode:
 		print("God mode is on!");
 
-	GameManager.sleep(0.25); #makes the loading screen not look stupid
+	GameManager.sleep(0.5); #makes the loading screen not look stupid
 
 	# Load configs
 	GameManager.jump_bind = Files.config_get("jump_bind");
