@@ -1,7 +1,10 @@
 extends CharacterBody3D
 
-
+@onready var comboTimer = $Sword/comboTimer
+@onready var animationPlayer = $Sword/AnimationPlayer
 @onready var camera = $Camera3D
+@onready var sword = $Sword
+var slashCount = 0
 const speed = 5.0
 const JUMP_VELOCITY = 4.5
 const mouseSensitivity = 0.003
@@ -39,4 +42,18 @@ func _physics_process(delta: float) -> void:
 		velocity.x = 0
 		velocity.z = 0
 	
+	if Input.is_action_just_pressed("attack"):
+		slash()
 	move_and_slide()
+	
+func slash():
+	animationPlayer.play("slash" + str(slashCount % 3))
+	print("slash" + str(slashCount % 3))
+	slashCount += 1
+	comboTimer.start()
+
+func _on_combo_timer_timeout() -> void:
+	slashCount -= 1
+	animationPlayer.play("slashReturn" + str(slashCount % 3))
+	print("slashReturn" + str(slashCount % 3))
+	slashCount = 0
