@@ -21,3 +21,8 @@ func _process(delta: float) -> void:
 		get_child(2).text = "";
 		get_child(3).text = "";
 		hide();
+
+
+func _on_text_change_rejected(rejected_substring: String) -> void:
+	ShellOutputStr+="Maximum character limit reached";
+	print("cmdline:\tMaximum character limit reached");

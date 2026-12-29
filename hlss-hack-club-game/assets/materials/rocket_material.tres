@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b3aaarruqwevs"]
+
+[resource]
+metallic = 0.23
+metallic_specular = 0.61
+roughness = 0.3

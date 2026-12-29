@@ -65,5 +65,5 @@ script = ExtResource("3_q2fue")
 
 [connection signal="editing_toggled" from="ShellInput" to="ShellInput" method="_on_editing_toggled"]
 [connection signal="focus_exited" from="ShellInput" to="ShellInput" method="_on_focus_exited"]
-[connection signal="text_change_rejected" from="ShellInput" to="ShellInput" method="_on_text_change_rejected"]
+[connection signal="text_change_rejected" from="ShellInput" to="." method="_on_shell_input_text_change_rejected"]
 [connection signal="text_submitted" from="ShellInput" to="ShellInput" method="_on_text_submitted"]
