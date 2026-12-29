@@ -36,6 +36,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			-deg_to_rad(tiltLimit),
 			deg_to_rad(tiltLimit)
 		)
+	if event is InputEventKey:
+		if event.keycode == KEY_ESCAPE:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
