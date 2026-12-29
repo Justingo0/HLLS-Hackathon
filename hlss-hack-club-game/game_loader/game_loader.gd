@@ -20,9 +20,8 @@ func load_data() -> void:
 	if GameManager.godmode:
 		print("God mode is on!");
 
-	GameManager.sleep(0.5); #makes the loading screen not look stupid
-
 	# Load configs
+	GameManager.game_name = "Mutilation";
 	GameManager.jump_bind = Files.config_get("jump_bind");
 	GameManager.dash_bind = Files.config_get("dash_bind");
 	GameManager.up_bind = Files.config_get("up_bind");
@@ -71,4 +70,10 @@ func _process(delta: float):
 	if load_complete:
 			if load_thread and load_thread.is_started():
 				load_thread.wait_to_finish();
+
+			var antiStupidTimer = 0.5 - GameManager.get_approx_runtime();
+			if antiStupidTimer > 0.0:
+				print("game_loader:\t AntiStupidTimer: " + str(antiStupidTimer));
+				GameManager.sleep(antiStupidTimer); #makes the loading screen not look stupid
+			
 			GameManager.change_scene(loaded_scene);

@@ -67,14 +67,13 @@ func _physics_process(delta: float) -> void:
 		dashTimer.start()
 
 	if Input.is_action_just_pressed("secondary"):
-		fire(direction)
+		fire()
 
 	move_and_slide()
 	
 func slash():
 	if !canSlash: return
-	animationPlayer.play("slash" + str(slashCount % 3))
-	print("slash" + str(slashCount % 3))
+	animationPlayer.play("slash" + str(slashCount % 4))
 	slashCount += 1
 	comboTimer.start()
 	slashCooldown.start()
@@ -84,8 +83,10 @@ func slash():
 
 func _on_combo_timer_timeout() -> void:
 	slashCount -= 1
-	animationPlayer.play("slashReturn" + str(slashCount % 3))
-	print("slashReturn" + str(slashCount % 3))
+	if slashCount == 3:
+		slashCount = 0
+		return
+	animationPlayer.play("slashReturn" + str(slashCount % 4))
 	slashCount = 0
 
 func _on_hitbox_timer_timeout() -> void:
@@ -115,9 +116,9 @@ func shakeCamera(shakeStrength: float, shakeDuration: float):
 func _on_dash_timer_timeout() -> void:
 	inDash = false
 
-func fire(direction: Vector3):
+func fire(): 
 	var newBullet = bullet.instantiate()
 	get_tree().current_scene.add_child(newBullet)
 	newBullet.global_position = global_position
-	newBullet.rotation.y = rotation.y
-	newBullet.velocity =  direction * 50
+	newBullet.rotation.y = rotation.y + 90
+	newBullet.velocity = -global_transform.basis.z * 15

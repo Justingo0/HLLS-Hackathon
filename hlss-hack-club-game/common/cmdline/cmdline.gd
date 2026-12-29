@@ -18,6 +18,6 @@ func _process(delta: float) -> void:
 	if GameManager.console_open == false and visible == true:
 		print("Exited interactive shell");
 		ShellOutputStr = "";
-		get_child(1).text = "";
 		get_child(2).text = "";
+		get_child(3).text = "";
 		hide();
