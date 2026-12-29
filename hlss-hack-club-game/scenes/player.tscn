@@ -311,7 +311,7 @@ mesh = SubResource("BoxMesh_g2els")
 surface_material_override/0 = SubResource("StandardMaterial3D_qhqgy")
 
 [node name="Sword" type="Area3D" parent="." unique_id=989721544]
-transform = Transform3D(-0.73642933, 0.47594592, -0.4807778, 6.150427e-08, 0.7106687, 0.70352644, 0.67651486, 0.51809734, -0.5233572, -0.175, 0, -0.23)
+transform = Transform3D(-0.73642933, 0.47594595, -0.4807778, 6.150427e-08, 0.7106687, 0.70352644, 0.67651486, 0.51809734, -0.5233572, -0.175, 0, -0.23)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sword" unique_id=1872411124]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -5.0410563e-08, 1.1532593)

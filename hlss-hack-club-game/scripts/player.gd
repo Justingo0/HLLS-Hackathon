@@ -116,10 +116,9 @@ func shakeCamera(shakeStrength: float, shakeDuration: float):
 func _on_dash_timer_timeout() -> void:
 	inDash = false
 
-func fire():
-	var dir = -global_transform.basis.z
+func fire(): 
 	var newBullet = bullet.instantiate()
 	get_tree().current_scene.add_child(newBullet)
 	newBullet.global_position = global_position
 	newBullet.rotation.y = rotation.y + 90
-	newBullet.velocity = dir * 15
+	newBullet.velocity = -global_transform.basis.z * 15

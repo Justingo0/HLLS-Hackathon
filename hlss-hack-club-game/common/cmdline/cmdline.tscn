@@ -22,6 +22,13 @@ color = Color(0.07450981, 0.15686275, 0.22352941, 0.6509804)
 polygon = PackedVector2Array(24, 384, 512, 384, 512, 640, 24, 640)
 uv = PackedVector2Array(24, 384, 512, 384, 512, 640, 24, 640)
 
+[node name="out" type="Polygon2D" parent="." unique_id=1396653499]
+color = Color(0, 0, 0, 0.6509804)
+invert_enabled = true
+invert_border = 5.0
+polygon = PackedVector2Array(24, 384, 512, 384, 512, 640, 24, 640)
+uv = PackedVector2Array(24, 384, 512, 384, 512, 640, 24, 640)
+
 [node name="ShellInput" type="LineEdit" parent="." unique_id=1921120328]
 top_level = true
 visibility_layer = 512
@@ -57,5 +64,6 @@ drag_and_drop_selection_enabled = false
 script = ExtResource("3_q2fue")
 
 [connection signal="editing_toggled" from="ShellInput" to="ShellInput" method="_on_editing_toggled"]
+[connection signal="focus_exited" from="ShellInput" to="ShellInput" method="_on_focus_exited"]
 [connection signal="text_change_rejected" from="ShellInput" to="ShellInput" method="_on_text_change_rejected"]
 [connection signal="text_submitted" from="ShellInput" to="ShellInput" method="_on_text_submitted"]
