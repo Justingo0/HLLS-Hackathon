@@ -1,19 +1,21 @@
 [gd_scene format=3 uid="uid://d2i2lxj3moroh"]
 
 [ext_resource type="Script" uid="uid://bqkdbr4kuhesf" path="res://scripts/bulletScript.gd" id="1_mkf8s"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eoqba"]
+[ext_resource type="Material" uid="uid://b3aaarruqwevs" path="res://assets/materials/rocket_material.tres" id="2_y25gk"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_l5glv"]
-material = SubResource("StandardMaterial3D_eoqba")
+material = ExtResource("2_y25gk")
 radius = 0.1
 height = 0.5
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mkf8s"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h1ifa"]
 albedo_color = Color(1, 0, 0, 1)
+metallic = 0.23
+metallic_specular = 0.61
+roughness = 0.3
 
 [sub_resource type="SphereMesh" id="SphereMesh_h1aey"]
-material = SubResource("StandardMaterial3D_mkf8s")
+material = SubResource("StandardMaterial3D_h1ifa")
 radius = 0.1
 height = 0.4
 
@@ -40,17 +42,34 @@ initial_velocity_min = 46.149998
 initial_velocity_max = 46.149998
 gravity = Vector3(0, 0, 0)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_26lx3"]
+transparency = 1
+shading_mode = 2
+disable_ambient_light = true
+disable_specular_occlusion = true
+albedo_color = Color(1, 1, 1, 0.27450982)
+disable_receive_shadows = true
+billboard_mode = 1
+proximity_fade_distance = 10.0
+distance_fade_mode = 1
+distance_fade_min_distance = 10.0
+distance_fade_max_distance = 0.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_l5glv"]
+material = SubResource("StandardMaterial3D_26lx3")
+size = Vector2(0.1, 0.1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tamys"]
 blend_mode = 1
 shading_mode = 0
 specular_mode = 2
 disable_ambient_light = true
 disable_specular_occlusion = true
-albedo_color = Color(0.96491665, 0.40075588, 0, 1)
+albedo_color = Color(0.9972084, 0.70444036, 0, 1)
 disable_receive_shadows = true
 billboard_mode = 1
 
-[sub_resource type="QuadMesh" id="QuadMesh_l5glv"]
+[sub_resource type="QuadMesh" id="QuadMesh_cukia"]
 material = SubResource("StandardMaterial3D_tamys")
 size = Vector2(0.1, 0.1)
 
@@ -68,6 +87,7 @@ mesh = SubResource("SphereMesh_l5glv")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=539662693]
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.04631041, 0, 0)
+cast_shadow = 0
 mesh = SubResource("SphereMesh_h1aey")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=913451322]
@@ -80,25 +100,36 @@ mesh = SubResource("SphereMesh_mkf8s")
 
 [node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=1298532521]
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -0.15408865, 0, 0)
+cast_shadow = 0
 mesh = SubResource("CylinderMesh_sar82")
 
-[node name="ParticlesYellow" type="GPUParticles3D" parent="." unique_id=2041358695]
-transform = Transform3D(0.00062500004, -1.09278475e-10, 0, 1.09278475e-10, 0.00062500004, 0, 0, 0, 0.00062500004, -0.24551544, 5.5034977e-10, 0)
-amount = 26
+[node name="ParticlesDust" type="GPUParticles3D" parent="." unique_id=1682157861]
+transform = Transform3D(-0.025, 2.1855695e-09, 0, -2.1855695e-09, -0.025, 0, 0, 0, 0.025, -0.23688278, 0, 0)
+cast_shadow = 0
+amount = 10
+lifetime = 0.55
+fixed_fps = 10
 process_material = SubResource("ParticleProcessMaterial_mkf8s")
 draw_pass_1 = SubResource("QuadMesh_l5glv")
 
-[node name="ParticlesOrange" type="GPUParticles3D" parent="." unique_id=1682157861]
-transform = Transform3D(-0.025, 2.1855695e-09, 0, -2.1855695e-09, -0.025, 0, 0, 0, 0.025, -0.2518107, 0, 0)
-amount = 26
+[node name="ParticlesOrange" type="GPUParticles3D" parent="." unique_id=1457609595]
+transform = Transform3D(-0.025, 2.1855695e-09, 0, -2.1855695e-09, -0.025, 0, 0, 0, 0.025, -0.23115149, 0, 0)
+cast_shadow = 0
+amount = 10
+lifetime = 0.19
+fixed_fps = 10
 process_material = SubResource("ParticleProcessMaterial_mkf8s")
-draw_pass_1 = SubResource("QuadMesh_l5glv")
-
-[node name="ParticlesRed" type="GPUParticles3D" parent="." unique_id=1177947123]
-transform = Transform3D(-0.025, 2.1855695e-09, 0, -2.1855695e-09, -0.025, 0, 0, 0, 0.025, -0.2518107, 0, 0)
-amount = 26
-process_material = SubResource("ParticleProcessMaterial_mkf8s")
-draw_pass_1 = SubResource("QuadMesh_l5glv")
+draw_pass_1 = SubResource("QuadMesh_cukia")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1890285963]
 shape = SubResource("SphereShape3D_pfrxy")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1911070400]
+transform = Transform3D(-1, 8.7422784e-08, 0, -8.7422784e-08, -1, 0, 0, 0, 1, -0.2549782, 0, 0)
+light_color = Color(0.82884103, 0.5920478, 0, 1)
+shadow_enabled = true
+shadow_blur = 2.538
+distance_fade_enabled = true
+distance_fade_begin = 0.0
+distance_fade_shadow = 25.0
+distance_fade_length = 25.0
