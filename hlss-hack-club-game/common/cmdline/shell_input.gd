@@ -13,5 +13,5 @@ func _on_editing_toggled(toggled_on: bool) -> void:
 		text = ""
 
 
-func _on_text_change_rejected(rejected_substring: String) -> void:
-	
+	#func _on_text_change_rejected(rejected_substring: String) -> void:
+		#
