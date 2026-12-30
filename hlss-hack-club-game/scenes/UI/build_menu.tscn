@@ -1,0 +1,199 @@
+[gd_scene format=3 uid="uid://b85ntljv85alw"]
+
+[ext_resource type="Texture2D" uid="uid://dyurde6jvc2pb" path="res://assets/images/ui/BuildMenuBG.png" id="1_wbqqa"]
+[ext_resource type="Script" uid="uid://bt1gjh2gf2mw6" path="res://scripts/UI/build_menu/parts_container.gd" id="2_fjt77"]
+[ext_resource type="Script" uid="uid://rr6dnd8yb18q" path="res://scripts/UI/build_menu/part_item.gd" id="2_hks0x"]
+[ext_resource type="Texture2D" uid="uid://cx5eg0fpw7rel" path="res://assets/images/ui/checkmark.png" id="4_c61gh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hks0x"]
+content_margin_left = 5.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+
+[sub_resource type="LabelSettings" id="LabelSettings_hks0x"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c61gh"]
+content_margin_left = 5.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_c61gh"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_krhh6"]
+sky_material = SubResource("ProceduralSkyMaterial_c61gh")
+
+[sub_resource type="Environment" id="Environment_du74h"]
+background_mode = 2
+sky = SubResource("Sky_krhh6")
+glow_enabled = true
+
+[node name="BuildMenu" type="Control" unique_id=811013415]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BG" type="TextureRect" parent="." unique_id=2085184821]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_wbqqa")
+expand_mode = 1
+
+[node name="PartsMenu" type="Control" parent="." unique_id=838982525]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 59.0
+offset_top = -156.0
+offset_right = -59.0
+offset_bottom = -33.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("2_fjt77")
+
+[node name="Vertical" type="ScrollContainer" parent="PartsMenu" unique_id=402848582]
+custom_maximum_size = Vector2(1034, -1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 35.0
+grow_horizontal = 2
+grow_vertical = 2
+draw_focus_border = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 0
+
+[node name="PartsContainer" type="HBoxContainer" parent="PartsMenu/Vertical" unique_id=333473013]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="Template" type="Button" parent="PartsMenu" unique_id=784545864]
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(200, -1)
+layout_mode = 0
+offset_left = -305.0
+offset_top = -208.0
+offset_right = -105.0
+offset_bottom = -120.0
+size_flags_horizontal = 3
+size_flags_vertical = 17
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.8745098, 0.8745098, 0.8745098, 0)
+theme_override_font_sizes/font_size = 1
+theme_override_styles/normal = SubResource("StyleBoxFlat_hks0x")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hks0x")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hks0x")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_hks0x")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_hks0x")
+theme_override_styles/focus = SubResource("StyleBoxFlat_hks0x")
+text = "level1"
+script = ExtResource("2_hks0x")
+
+[node name="Label" type="Label" parent="PartsMenu/Template" unique_id=180663208]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = -27.0
+offset_right = -5.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Item Name Here"
+label_settings = SubResource("LabelSettings_hks0x")
+horizontal_alignment = 2
+
+[node name="Quantity" type="Label" parent="PartsMenu/Template" unique_id=664389909]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 6.0
+offset_right = -6.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "1x"
+label_settings = SubResource("LabelSettings_hks0x")
+
+[node name="Checkmark" type="TextureRect" parent="PartsMenu/Template" unique_id=616340841]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -38.0
+offset_top = 8.0
+offset_right = -10.0
+offset_bottom = 36.0
+grow_horizontal = 0
+texture = ExtResource("4_c61gh")
+expand_mode = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PartsMenu" unique_id=1500890535]
+layout_mode = 0
+offset_right = 356.0
+offset_bottom = 31.0
+
+[node name="SearchBar" type="LineEdit" parent="PartsMenu/HBoxContainer" unique_id=1750017247]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_hks0x")
+placeholder_text = "Search"
+clear_button_enabled = true
+
+[node name="Types" type="OptionButton" parent="PartsMenu/HBoxContainer" unique_id=1293490553]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_c61gh")
+selected = 0
+item_count = 3
+popup/item_0/text = "All"
+popup/item_0/id = 0
+popup/item_1/text = "Handle"
+popup/item_1/id = 1
+popup/item_2/text = "Blade"
+popup/item_2/id = 2
+
+[node name="Model" type="SubViewportContainer" parent="." unique_id=1585513951]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 114.0
+offset_top = 118.0
+offset_right = -114.0
+offset_bottom = -203.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Viewport" type="SubViewport" parent="Model" unique_id=1587417006]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(924, 327)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="Model/Viewport" unique_id=853952475]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -1.2991462, 1.751771, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Model/Viewport" unique_id=824570179]
+environment = SubResource("Environment_du74h")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Model/Viewport" unique_id=473130741]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[connection signal="text_changed" from="PartsMenu/HBoxContainer/SearchBar" to="PartsMenu" method="_on_search_bar_text_changed"]
