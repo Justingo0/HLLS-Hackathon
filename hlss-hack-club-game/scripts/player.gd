@@ -7,21 +7,21 @@ const speed = 5.0
 const dashSpeed = 35.0
 const JUMP_VELOCITY = 6.5
 const mouseSensitivity = 0.003
-const tiltLimit = 60
+const tiltLimit = 90
 # Sword nodes ⬇
-@onready var sword = $Sword
-@onready var animationPlayer = $Sword/AnimationPlayer
+@onready var sword = $Camera3D/Sword
+@onready var animationPlayer = $Camera3D/Sword/AnimationPlayer
 # Sword timers ⬇
-@onready var hitboxTimer = $Sword/hitboxTimer
-@onready var slashCooldown = $Sword/slashCooldown
-@onready var comboTimer = $Sword/comboTimer
+@onready var hitboxTimer = $Camera3D/Sword/hitboxTimer
+@onready var slashCooldown = $Camera3D/Sword/slashCooldown
+@onready var comboTimer = $Camera3D/Sword/comboTimer
 # Variables relating to sword ⬇
 @onready var hitbox = false
 var canSlash = true
 var slashCount = 0
 var slashDamage = 30
 # Gun variables + timers ⬇
-@onready var fireCooldown = $Gun/fireCooldown
+@onready var fireCooldown = $Camera3D/Gun/fireCooldown
 const gunDamage = 25
 @export var bullet:PackedScene
 
@@ -37,11 +37,8 @@ func _input(event: InputEvent) -> void:
 			deg_to_rad(tiltLimit)
 		)
 	if event is InputEventKey:
-		if event.keycode == KEY_ESCAPE:
+		if event.keycode == KEY_ESCAPE and event.pressed:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT:
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -107,24 +104,36 @@ func _on_sword_body_entered(body: Node3D) -> void:
 		shakeCamera(0.06, 0.1)
 
 func shakeCamera(shakeStrength: float, shakeDuration: float):
-	var originalPosition = camera.position
 	var elapsedTime = 0
 	while elapsedTime < shakeDuration:
-		camera.position += Vector3(
+		var cam_pos = Vector3(
 			randf_range(-shakeStrength, shakeStrength),
 			randf_range(-shakeStrength, shakeStrength),
 			0
 		)
+		camera.h_offset += cam_pos.x
+		camera.v_offset += cam_pos.y
 		await get_tree().create_timer(0.02).timeout
 		elapsedTime += 0.02
-	camera.position = originalPosition
+		camera.h_offset = 0
+		camera.v_offset = 0
+	camera.h_offset = 0
+	camera.v_offset = 0
 
 func _on_dash_timer_timeout() -> void:
 	inDash = false
 
-func fire(): 
+func fire():
 	var newBullet = bullet.instantiate()
 	get_tree().current_scene.add_child(newBullet)
 	newBullet.global_position = global_position
-	newBullet.rotation.y = rotation.y + 90
-	newBullet.velocity = -global_transform.basis.z * 15
+	newBullet.rotation = camera.global_rotation
+	newBullet.velocity = -camera.global_transform.basis.z * 15
+	newBullet.damage = 30
+
+func takeDamage(damage:int):
+	shakeCamera(0.08, 0.15)
+
+func _on_hurtbox_body_entered(body: Node3D) -> void:
+	if body.is_in_group("enemyBullet"):
+		takeDamage(body.damage)
