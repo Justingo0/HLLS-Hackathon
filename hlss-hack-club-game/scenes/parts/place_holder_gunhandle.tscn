@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://n7yl32qnvs6o"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_fjt77"]
+size = Vector3(0.53808594, 0.295, 0.37280273)
+
+[sub_resource type="BoxMesh" id="BoxMesh_30jpf"]
+size = Vector3(0.328125, 0.295, 0.57702637)
+
+[node name="Handle" type="Node3D" unique_id=1781874962]
+
+[node name="Handle" type="MeshInstance3D" parent="." unique_id=1329012906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27086997, 0, 0)
+mesh = SubResource("BoxMesh_fjt77")
+
+[node name="Handle2" type="MeshInstance3D" parent="." unique_id=2010224921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52205133, 0, 0.10211182)
+mesh = SubResource("BoxMesh_30jpf")

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dlbwtfmaf3501"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_jk6sq"]
+size = Vector3(0.96655273, 0.25390625, 0.33032227)
+
+[node name="Handle" type="Node3D" unique_id=1781874962]
+
+[node name="Handle" type="MeshInstance3D" parent="." unique_id=1329012906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4835312, 0, 0)
+mesh = SubResource("BoxMesh_jk6sq")
+
+[node name="Silencer" type="Marker3D" parent="." unique_id=1732257214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9668327, 0, 0)
+
+[node name="Scope" type="Marker3D" parent="." unique_id=79119908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52042794, 0, -0.16542453)

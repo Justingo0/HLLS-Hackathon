@@ -46,7 +46,7 @@ grow_vertical = 2
 texture = ExtResource("1_wbqqa")
 expand_mode = 1
 
-[node name="PartsMenu" type="Control" parent="." unique_id=838982525]
+[node name="Slot1" type="Control" parent="." unique_id=838982525]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -60,7 +60,7 @@ grow_horizontal = 2
 grow_vertical = 0
 script = ExtResource("2_fjt77")
 
-[node name="Vertical" type="ScrollContainer" parent="PartsMenu" unique_id=402848582]
+[node name="Vertical" type="ScrollContainer" parent="Slot1" unique_id=402848582]
 custom_maximum_size = Vector2(1034, -1)
 layout_mode = 1
 anchors_preset = 15
@@ -73,14 +73,14 @@ draw_focus_border = true
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 0
 
-[node name="PartsContainer" type="HBoxContainer" parent="PartsMenu/Vertical" unique_id=333473013]
+[node name="PartsContainer" type="HBoxContainer" parent="Slot1/Vertical" unique_id=333473013]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 15
 alignment = 1
 
-[node name="Template" type="Button" parent="PartsMenu" unique_id=784545864]
+[node name="Template" type="Button" parent="Slot1" unique_id=784545864]
 custom_minimum_size = Vector2(200, 0)
 custom_maximum_size = Vector2(200, -1)
 layout_mode = 0
@@ -92,6 +92,11 @@ size_flags_horizontal = 3
 size_flags_vertical = 17
 offset_transform_enabled = true
 theme_override_colors/font_color = Color(0.8745098, 0.8745098, 0.8745098, 0)
+theme_override_colors/font_focus_color = Color(0.8745098, 0.8745098, 0.8745098, 0)
+theme_override_colors/font_pressed_color = Color(0.8745098, 0.8745098, 0.8745098, 0)
+theme_override_colors/font_hover_color = Color(0.8745098, 0.8745098, 0.8745098, 0)
+theme_override_colors/font_hover_pressed_color = Color(0.8745098, 0.8745098, 0.8745098, 0)
+theme_override_colors/font_disabled_color = Color(0.8745098, 0.8745098, 0.8745098, 0)
 theme_override_font_sizes/font_size = 1
 theme_override_styles/normal = SubResource("StyleBoxFlat_hks0x")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_hks0x")
@@ -102,7 +107,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_hks0x")
 text = "level1"
 script = ExtResource("2_hks0x")
 
-[node name="Label" type="Label" parent="PartsMenu/Template" unique_id=180663208]
+[node name="Name" type="Label" parent="Slot1/Template" unique_id=180663208]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -117,7 +122,7 @@ text = "Item Name Here"
 label_settings = SubResource("LabelSettings_hks0x")
 horizontal_alignment = 2
 
-[node name="Quantity" type="Label" parent="PartsMenu/Template" unique_id=664389909]
+[node name="Quantity" type="Label" parent="Slot1/Template" unique_id=664389909]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -128,7 +133,7 @@ grow_horizontal = 2
 text = "1x"
 label_settings = SubResource("LabelSettings_hks0x")
 
-[node name="Checkmark" type="TextureRect" parent="PartsMenu/Template" unique_id=616340841]
+[node name="Checkmark" type="TextureRect" parent="Slot1/Template" unique_id=616340841]
 visible = false
 layout_mode = 1
 anchors_preset = 1
@@ -142,12 +147,12 @@ grow_horizontal = 0
 texture = ExtResource("4_c61gh")
 expand_mode = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PartsMenu" unique_id=1500890535]
+[node name="HBoxContainer" type="HBoxContainer" parent="Slot1" unique_id=1500890535]
 layout_mode = 0
 offset_right = 356.0
 offset_bottom = 31.0
 
-[node name="SearchBar" type="LineEdit" parent="PartsMenu/HBoxContainer" unique_id=1750017247]
+[node name="SearchBar" type="LineEdit" parent="Slot1/HBoxContainer" unique_id=1750017247]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
@@ -155,7 +160,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_hks0x")
 placeholder_text = "Search"
 clear_button_enabled = true
 
-[node name="Types" type="OptionButton" parent="PartsMenu/HBoxContainer" unique_id=1293490553]
+[node name="Types" type="OptionButton" parent="Slot1/HBoxContainer" unique_id=1293490553]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/normal = SubResource("StyleBoxFlat_c61gh")
@@ -175,8 +180,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 114.0
 offset_top = 118.0
-offset_right = -114.0
-offset_bottom = -203.0
+offset_right = 4.0
+offset_bottom = 322.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -184,6 +189,7 @@ grow_vertical = 2
 transparent_bg = true
 handle_input_locally = false
 size = Vector2i(924, 327)
+render_target_clear_mode = 2
 render_target_update_mode = 4
 
 [node name="Camera3D" type="Camera3D" parent="Model/Viewport" unique_id=853952475]
@@ -196,4 +202,23 @@ environment = SubResource("Environment_du74h")
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
-[connection signal="text_changed" from="PartsMenu/HBoxContainer/SearchBar" to="PartsMenu" method="_on_search_bar_text_changed"]
+[node name="TabBar" type="TabBar" parent="." unique_id=1301160353]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 354.0
+offset_top = 37.0
+offset_right = -354.0
+offset_bottom = 90.0
+grow_horizontal = 2
+theme_override_constants/tab_separation = 9
+current_tab = 0
+tab_alignment = 1
+tab_sizing = 3
+tab_count = 3
+tab_0/title = "Slot 1"
+tab_1/title = "Slot 2"
+tab_2/title = "Slot 3"
+
+[connection signal="text_changed" from="Slot1/HBoxContainer/SearchBar" to="Slot1" method="_on_search_bar_text_changed"]
+[connection signal="item_selected" from="Slot1/HBoxContainer/Types" to="Slot1" method="_on_types_item_selected"]
