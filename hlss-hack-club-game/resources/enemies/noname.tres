@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3 uid="uid://6hss4sfaklln"]
+
+[ext_resource type="Script" uid="uid://ccre11awnkq6w" path="res://resources/enemies/enemy_stats.gd" id="2_ukrg5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4l7mq"]
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.98187494, 0, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_eks2m"]
+material = SubResource("StandardMaterial3D_4l7mq")
+
+[resource]
+script = ExtResource("2_ukrg5")
+model = SubResource("QuadMesh_eks2m")
+speed = 4.0
+attack_cooldown = 0.6
+damage = 15
+melee_attack = true
+melee_cooldown = 0.6
+metadata/_custom_type_script = "uid://ccre11awnkq6w"

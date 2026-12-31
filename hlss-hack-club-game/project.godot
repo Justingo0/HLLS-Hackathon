@@ -52,6 +52,8 @@ import/blender/enabled=false
 
 enemy=""
 bullet=""
+enemyBullet=""
+player=""
 
 [input]
 
