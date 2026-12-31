@@ -92,10 +92,12 @@ mesh = SubResource("SphereMesh_h1aey")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=913451322]
 transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -0.14887765, 0, 0)
+cast_shadow = 0
 mesh = SubResource("SphereMesh_mkf8s")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=349577419]
 transform = Transform3D(0.5, 0, 0, 0, -4.371139e-08, 0.5, 0, -1, -2.1855694e-08, -0.14887765, 0, 0)
+cast_shadow = 0
 mesh = SubResource("SphereMesh_mkf8s")
 
 [node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=1298532521]
