@@ -82,29 +82,29 @@ collision_mask = 2
 script = ExtResource("1_mkf8s")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1556354750]
-transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, 0.0010077364, 0, -0.0062936097)
 mesh = SubResource("SphereMesh_l5glv")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=539662693]
-transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.04631041, 0, 0)
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, 0.0010077473, 0, -0.05260402)
 cast_shadow = 0
 mesh = SubResource("SphereMesh_h1aey")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=913451322]
-transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -0.14887765, 0, 0)
+transform = Transform3D(-2.1855694e-08, 0, 0.5, 0, 1, 0, -0.5, 0, -2.1855694e-08, 0.0010077495, 0, 0.14258404)
 mesh = SubResource("SphereMesh_mkf8s")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=349577419]
-transform = Transform3D(0.5, 0, 0, 0, -4.371139e-08, 0.5, 0, -1, -2.1855694e-08, -0.14887765, 0, 0)
+transform = Transform3D(-2.1855694e-08, -1, -2.1855694e-08, 0, -4.371139e-08, 0.5, -0.5, 4.371139e-08, 9.553427e-16, 0.0010077495, 0, 0.14258404)
 mesh = SubResource("SphereMesh_mkf8s")
 
 [node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=1298532521]
-transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -0.15408865, 0, 0)
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, 0.0010077499, 0, 0.14779504)
 cast_shadow = 0
 mesh = SubResource("CylinderMesh_sar82")
 
 [node name="ParticlesDust" type="GPUParticles3D" parent="." unique_id=1682157861]
-transform = Transform3D(-0.025, 2.1855695e-09, 0, -2.1855695e-09, -0.025, 0, 0, 0, 0.025, -0.23688278, 0, 0)
+transform = Transform3D(1.0927848e-09, -9.553431e-17, 0.025, -2.1855695e-09, -0.025, -1.0587912e-23, 0.025, -2.1855695e-09, -1.0927848e-09, 0.0010077571, 0, 0.23058917)
 cast_shadow = 0
 amount = 10
 lifetime = 0.55
@@ -113,7 +113,7 @@ process_material = SubResource("ParticleProcessMaterial_mkf8s")
 draw_pass_1 = SubResource("QuadMesh_l5glv")
 
 [node name="ParticlesOrange" type="GPUParticles3D" parent="." unique_id=1457609595]
-transform = Transform3D(-0.025, 2.1855695e-09, 0, -2.1855695e-09, -0.025, 0, 0, 0, 0.025, -0.23115149, 0, 0)
+transform = Transform3D(1.0927848e-09, -9.553431e-17, 0.025, -2.1855695e-09, -0.025, -1.0587912e-23, 0.025, -2.1855695e-09, -1.0927848e-09, 0.0010077566, 0, 0.22485788)
 cast_shadow = 0
 amount = 10
 lifetime = 0.19
@@ -122,10 +122,11 @@ process_material = SubResource("ParticleProcessMaterial_mkf8s")
 draw_pass_1 = SubResource("QuadMesh_cukia")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1890285963]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.0010077364, 0, -0.0062936097)
 shape = SubResource("SphereShape3D_pfrxy")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1911070400]
-transform = Transform3D(-1, 8.7422784e-08, 0, -8.7422784e-08, -1, 0, 0, 0, 1, -0.2549782, 0, 0)
+transform = Transform3D(4.371139e-08, -3.8213714e-15, 1, -8.7422784e-08, -1, 0, 1, -8.7422784e-08, -4.371139e-08, 0.0010077587, 0, 0.2486846)
 light_color = Color(0.82884103, 0.5920478, 0, 1)
 shadow_enabled = true
 shadow_blur = 2.538
@@ -133,3 +134,10 @@ distance_fade_enabled = true
 distance_fade_begin = 0.0
 distance_fade_shadow = 25.0
 distance_fade_length = 25.0
+
+[node name="Lifetime" type="Timer" parent="." unique_id=874862908]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Lifetime" to="." method="_on_lifetime_timeout"]
