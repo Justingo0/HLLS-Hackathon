@@ -4,6 +4,7 @@ extends LineEdit
 func _ready():
 	max_length = 123456;
 	grab_focus.call_deferred();
+	text = "";
 
 func _process(delta: float) -> void:
 	if GameManager.console_open and visible:

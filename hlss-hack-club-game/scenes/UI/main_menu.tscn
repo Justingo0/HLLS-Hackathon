@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://bkt35m8uh0yuj" path="res://scripts/UI/main_menu/main_menu_text.gd" id="2_e2p27"]
 [ext_resource type="Script" uid="uid://bnyk827kaplre" path="res://scripts/UI/menu_layer_background.gd" id="2_ngj32"]
 [ext_resource type="Script" uid="uid://wvsthxpdgyq5" path="res://scripts/UI/main_menu/playbutton.gd" id="4_tfcbk"]
+[ext_resource type="Texture2D" uid="uid://c7t4u73dxl1hl" path="res://assets/images/MTA_Logo.png" id="6_ngj32"]
+[ext_resource type="Script" uid="uid://iivkhv8s4my" path="res://scripts/UI/main_menu/logo.gd" id="7_bm8t2"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_pje2h"]
 font_size = 64
@@ -32,7 +34,7 @@ color = Color(0, 0, 0, 0)
 polygon = PackedVector2Array(-4, 1, 1154, 4, 1154, 649, -4, 647)
 script = ExtResource("2_ngj32")
 
-[node name="MainMenuText" type="Label" parent="." unique_id=840254726]
+[node name="TitleText" type="Label" parent="." unique_id=840254726]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -60,10 +62,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -216.66663
-offset_top = -107.92993
-offset_right = 216.66663
-offset_bottom = 107.92993
+offset_left = -247.0
+offset_top = -78.0
+offset_right = 188.33325
+offset_bottom = 118.0
 grow_horizontal = 2
 grow_vertical = 2
 offset_transform_enabled = true
@@ -77,12 +79,26 @@ script = ExtResource("1_qwnig")
 
 [node name="Button" type="Button" parent="." unique_id=1336781183]
 layout_mode = 0
-offset_left = 532.0
-offset_top = 331.0
-offset_right = 767.0
-offset_bottom = 389.0
+offset_left = 460.0
+offset_top = 344.0
+offset_right = 695.0
+offset_bottom = 402.0
 text = "play
 "
 script = ExtResource("4_tfcbk")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1930827541]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -353.25
+offset_right = 353.25
+offset_bottom = 160.0
+grow_horizontal = 2
+texture = ExtResource("6_ngj32")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("7_bm8t2")
 
 [connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
