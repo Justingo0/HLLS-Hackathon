@@ -3,11 +3,7 @@ extends Button
 @onready var checkmark: TextureRect = $Checkmark
 
 @export var resource:PartsManager
-@export var selected:bool = false:
-	set(new_value):
-		selected = new_value
-		if checkmark:
-			checkmark.visible = selected
+@export var use_count:int = 0
 
 func _ready() -> void:
 	button_down.connect(_button_down)

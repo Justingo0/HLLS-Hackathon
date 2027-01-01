@@ -3,8 +3,16 @@
 [sub_resource type="BoxMesh" id="BoxMesh_jk6sq"]
 size = Vector3(4.17, 0.085, 0.4)
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0xkn5"]
+radius = 0.5341797
+height = 4.625
+
 [node name="Handle" type="Node3D" unique_id=1781874962]
 
 [node name="Handle" type="MeshInstance3D" parent="." unique_id=1329012906]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0859902, 0, 0)
 mesh = SubResource("BoxMesh_jk6sq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=957234971]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -2.0899007, 0, 0)
+shape = SubResource("CapsuleShape3D_0xkn5")

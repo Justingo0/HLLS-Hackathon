@@ -13,7 +13,9 @@ var sfx_volume:float = 0;
 var exit_game_tscn:PackedScene;
 
 # Player
-
+var player_money:int = 5000
+var bought_parts = {}
+var parts_used = {}
 
 # Game state
 var in_game:bool = false

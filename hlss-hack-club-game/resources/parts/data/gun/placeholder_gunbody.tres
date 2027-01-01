@@ -9,4 +9,5 @@ name = "Gun Body"
 name_id = "place_holder_gunbody01"
 scene = ExtResource("1_84260")
 type = "GunBody"
+main_type = "Body"
 metadata/_custom_type_script = "uid://fly6cr246w4u"
