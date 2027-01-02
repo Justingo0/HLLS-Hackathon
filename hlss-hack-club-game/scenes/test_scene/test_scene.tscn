@@ -4,6 +4,19 @@
 [ext_resource type="PackedScene" uid="uid://c22xa8s0r3yv" path="res://scenes/axePlayer.tscn" id="2_l4ihe"]
 [ext_resource type="PackedScene" uid="uid://dspawv6kb4e3s" path="res://scenes/enemy.tscn" id="3_1x7oe"]
 [ext_resource type="PackedScene" uid="uid://bkybul87u11em" path="res://scenes/spawner.tscn" id="4_l4ihe"]
+[ext_resource type="PackedScene" uid="uid://bijch1u6yvamq" path="res://scenes/UI/game_ui.tscn" id="5_wgdak"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wgdak"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_doi4a"]
+sky_material = SubResource("ProceduralSkyMaterial_wgdak")
+
+[sub_resource type="Environment" id="Environment_vrddd"]
+background_mode = 2
+sky = SubResource("Sky_doi4a")
+glow_enabled = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sar82"]
 size = Vector3(1, 1, 0.01209259)
@@ -32,6 +45,17 @@ grow_amount = -7.033
 
 [node name="TestScene_tscn" type="Node3D" unique_id=287266946]
 script = ExtResource("1_1x7oe")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1107513617]
+environment = SubResource("Environment_vrddd")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=258333536]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=526690851]
+
+[node name="GameUI" parent="CanvasLayer" unique_id=1747247354 instance=ExtResource("5_wgdak")]
 
 [node name="Floor" type="StaticBody3D" parent="." unique_id=1147501477]
 transform = Transform3D(37.8, 0, 0, 0, -1.6522904e-06, 37.8, 0, -37.8, -1.6522904e-06, 0, -1.7592828, 0)

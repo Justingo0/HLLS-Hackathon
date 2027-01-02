@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PartsManager" format=3 uid="uid://d3pkcdv6c7oal"]
+
+[ext_resource type="Script" uid="uid://fly6cr246w4u" path="res://resources/parts/parts_manager.gd" id="1_5ii21"]
+[ext_resource type="PackedScene" uid="uid://c6huos0y2bd5k" path="res://scenes/parts/place_holder_handle.tscn" id="1_aysfu"]
+
+[resource]
+script = ExtResource("1_5ii21")
+name = "Handle"
+name_id = "place_holder_handle01"
+scene = ExtResource("1_aysfu")
+metadata/_custom_type_script = "uid://fly6cr246w4u"

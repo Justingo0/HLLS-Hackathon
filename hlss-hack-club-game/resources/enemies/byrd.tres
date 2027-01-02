@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3 uid="uid://dv1r7xsbb6i4q"]
+
+[ext_resource type="PackedScene" uid="uid://cittyc8i0oejg" path="res://scenes/piano_bomb.tscn" id="1_fdrpj"]
+[ext_resource type="Script" uid="uid://ccre11awnkq6w" path="res://resources/enemies/enemy_stats.gd" id="1_urg0w"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qfoef"]
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.014103532, 1, 0, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_4l7mq"]
+material = SubResource("StandardMaterial3D_qfoef")
+
+[resource]
+script = ExtResource("1_urg0w")
+model = SubResource("QuadMesh_4l7mq")
+attack_cooldown = 3.5
+damage = 20
+bullet = ExtResource("1_fdrpj")
+firepoint = Vector3(0, -0.9, 0)
+behaivor = "Fly"
+metadata/_custom_type_script = "uid://ccre11awnkq6w"

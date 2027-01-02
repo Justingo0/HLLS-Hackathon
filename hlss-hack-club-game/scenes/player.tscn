@@ -4,9 +4,8 @@
 [ext_resource type="Script" uid="uid://bpxeiinbvrtlg" path="res://scripts/player.gd" id="1_qhqgy"]
 [ext_resource type="PackedScene" uid="uid://d2i2lxj3moroh" path="res://scenes/bullet.tscn" id="2_qhqgy"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sar82"]
-radius = 0.49017334
-height = 0.9803467
+[sub_resource type="BoxShape3D" id="BoxShape3D_86kpy"]
+size = Vector3(0.5, 0.5, 0.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_g2els"]
 
@@ -72,7 +71,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-0.78034776, -2.3985732, 8.654417e-08)]
+"values": [Vector3(-0.34382987, -1.5882496, 0.11170107)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -84,7 +83,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-0.175, 0, -0.23)]
+"values": [Vector3(-0.532, -0.955, -0.766)]
 }
 
 [sub_resource type="Animation" id="Animation_ur7pv"]
@@ -127,7 +126,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0.033333335, 0.16666667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(-0.34382987, -1.5882496, 0.11170107), Vector3(0.108210415, -4.988151, 0.5794493)]
+"values": [Vector3(-0.34382987, -1.5882496, 0.11170107), Vector3(-0.33859387, -4.988151, 0.5794493)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -139,7 +138,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-0.175, 0, -0.23)]
+"values": [Vector3(-0.532, -0.955, -0.766)]
 }
 
 [sub_resource type="Animation" id="Animation_dqkch"]
@@ -151,10 +150,10 @@ tracks/0/path = NodePath(".:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.16666667, 0.26666668),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(-0.18675023, -4.3982296, -0.5078908), Vector3(0.027925268, -2.7122416, 1.1362094), Vector3(-0.29496065, -2.380629, 1.1362094), Vector3(-1.261873, -2.4888396, 0.0052359877)]
+"values": [Vector3(-0.33859387, -4.988151, 0.5794493), Vector3(-1.6318829, 0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -166,7 +165,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0.13333334, 0.23333333),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(-0.232, 0.128, -0.447)]
+"values": [Vector3(0, -0.955, -0.766), Vector3(0, -0.955, -0.766)]
 }
 
 [sub_resource type="Animation" id="Animation_qlg0r"]
@@ -181,7 +180,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.16666669),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(-1.5358897, 0, 0), Vector3(-3.822271, 0, 0)]
+"values": [Vector3(-1.6318829, 0, 0), Vector3(-3.822271, 0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -190,10 +189,10 @@ tracks/1/path = NodePath(".:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.16666667),
+"times": PackedFloat32Array(0.033333335, 0.16666667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(-0.175, 0, -0.23)]
+"values": [Vector3(0, -0.955, -0.766), Vector3(0, -0.955, -0.766)]
 }
 
 [sub_resource type="Animation" id="Animation_y4r1p"]
@@ -208,7 +207,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector3(-3.7995818, 0.2617994, -1.5882496), Vector3(-2.7174776, -0.28797933, 0), Vector3(-0.34382987, -1.5882496, 0.11170107)]
+"values": [Vector3(-3.822271, 0, 0), Vector3(-2.7174776, -0.28797933, 0), Vector3(-0.34382987, -1.5882496, 0.11170107)]
 }
 
 [sub_resource type="Animation" id="Animation_tuyoq"]
@@ -251,7 +250,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.033333335),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0, 0.128, 0.988), Vector3(0, 0, 0)]
+"values": [Vector3(-0.532, -0.955, -0.766), Vector3(-0.532, -0.955, -0.766)]
 }
 
 [sub_resource type="Animation" id="Animation_smehm"]
@@ -263,7 +262,7 @@ tracks/0/path = NodePath(".:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(-0.03333333, 0.1, 0.13333334),
+"times": PackedFloat32Array(0, 0.13333333, 0.16666667),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector3(-4.457571, 0.16580628, 0), Vector3(-0.34382987, -1.5882496, 0.11170107), Vector3(-0.34382987, -1.5882496, -0.027925268)]
@@ -275,10 +274,10 @@ tracks/1/path = NodePath(".:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(-0.03333333),
+"times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-0.175, 0, -0.23)]
+"values": [Vector3(-0.532, -0.955, -0.766)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_dqkch"]
@@ -376,77 +375,80 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_y56gg")
 
-[node name="CharacterBody3D" type="CharacterBody3D" unique_id=577467065]
+[sub_resource type="BoxShape3D" id="BoxShape3D_y25gk"]
+size = Vector3(0.4, 0.4, 0.4)
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=577467065 groups=["player"]]
 script = ExtResource("1_qhqgy")
 bullet = ExtResource("2_qhqgy")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=267663912]
-shape = SubResource("CapsuleShape3D_sar82")
+shape = SubResource("BoxShape3D_86kpy")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2009098099]
 visible = false
 mesh = SubResource("BoxMesh_g2els")
 surface_material_override/0 = SubResource("StandardMaterial3D_qhqgy")
 
-[node name="Sword" type="Area3D" parent="." unique_id=989721544]
-transform = Transform3D(-0.73642933, 0.47594595, -0.4807778, 6.150427e-08, 0.7106687, 0.70352644, 0.67651486, 0.51809734, -0.5233572, -0.175, 0, -0.23)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Sword" unique_id=1872411124]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -5.0410563e-08, 1.1532593)
-shape = SubResource("CapsuleShape3D_mndh0")
-
-[node name="Sword" type="Node3D" parent="Sword" unique_id=423328618]
-transform = Transform3D(0.29999378, 0.001356408, -0.0013780296, -0.0013699532, -0.0017792434, -0.2999916, -0.0013645142, 0.29999167, -0.0017729625, 0.047278203, -0.03964083, -0.119151615)
-
-[node name="Cube" type="MeshInstance3D" parent="Sword/Sword" unique_id=1241141244]
-transform = Transform3D(1, 0, 0, -1.1920929e-07, -0.9999996, 8.940697e-08, -2.9802322e-08, 5.9604645e-07, -1, 0.08649409, 8.67961, -0.32260573)
-mesh = SubResource("ArrayMesh_5dbw0")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Sword" unique_id=844614654]
-libraries/ = SubResource("AnimationLibrary_dqkch")
-
-[node name="comboTimer" type="Timer" parent="Sword" unique_id=682256706]
-wait_time = 0.8
-one_shot = true
-
-[node name="slashCooldown" type="Timer" parent="Sword" unique_id=1326406282]
-wait_time = 0.3
-
-[node name="hitboxTimer" type="Timer" parent="Sword" unique_id=1902908937]
-wait_time = 0.15
-
-[node name="Gun" type="Area3D" parent="." unique_id=280430511]
-transform = Transform3D(-0.7364295, 0.4759461, -0.48077798, 6.150428e-08, 0.7106689, 0.7035267, 0.676515, 0.5180975, -0.5233574, -0.175, 0, -0.23)
-
-[node name="Gun" type="Node3D" parent="Gun" unique_id=2119634673]
-transform = Transform3D(0.03086359, -0.0070828674, -0.056765076, -0.029599248, 0.053217232, -0.022733511, 0.048952274, 0.036643706, 0.022043478, -0.020505875, 0.14793259, 0.10990233)
-
-[node name="Body" type="MeshInstance3D" parent="Gun/Gun" unique_id=2051712723]
-transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, -2.0565963, 0)
-mesh = SubResource("ArrayMesh_lylv7")
-
-[node name="Hole" type="MeshInstance3D" parent="Gun/Gun" unique_id=911276271]
-transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, -2.0565963, 0)
-mesh = SubResource("ArrayMesh_ukwvh")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Gun" unique_id=1437594811]
-libraries/ = SubResource("AnimationLibrary_dqkch")
-
-[node name="fireCooldown" type="Timer" parent="Gun" unique_id=1781863380]
-wait_time = 0.3
-
 [node name="Camera3D" type="Camera3D" parent="." unique_id=353773427]
 transform = Transform3D(1, -4.2351647e-22, -1.7484555e-07, 5.8518992e-08, 0.94232845, 0.33468965, 1.6476193e-07, -0.33468965, 0.94232845, 0, 0.6273867, 0.6872337)
 fov = 100.0
 
-[node name="dashTimer" type="Timer" parent="." unique_id=919911522]
-wait_time = 0.15
+[node name="Sword" type="Area3D" parent="Camera3D" unique_id=989721544]
+transform = Transform3D(0.020226333, 0.33688837, -0.9413267, 0.1049447, 0.935602, 0.33709505, 0.9942722, -0.10560538, -0.016430866, -0.532, -0.955, -0.766)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Camera3D/Sword" unique_id=1872411124]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -5.0410563e-08, 1.1532593)
+shape = SubResource("CapsuleShape3D_mndh0")
+
+[node name="Sword" type="Node3D" parent="Camera3D/Sword" unique_id=423328618]
+transform = Transform3D(0.29999378, 0.001356408, -0.0013780296, -0.0013699532, -0.0017792434, -0.2999916, -0.0013645142, 0.29999167, -0.0017729625, 0.047278203, -0.03964083, -0.119151615)
+
+[node name="Cube" type="MeshInstance3D" parent="Camera3D/Sword/Sword" unique_id=1241141244]
+transform = Transform3D(1, 0, 0, -1.1920929e-07, -0.9999996, 8.940697e-08, -2.9802322e-08, 5.9604645e-07, -1, 0.08649409, 8.67961, -0.32260573)
+mesh = SubResource("ArrayMesh_5dbw0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Camera3D/Sword" unique_id=844614654]
+libraries/ = SubResource("AnimationLibrary_dqkch")
+
+[node name="comboTimer" type="Timer" parent="Camera3D/Sword" unique_id=682256706]
+wait_time = 0.8
 one_shot = true
 
-[connection signal="body_entered" from="Sword" to="." method="_on_sword_body_entered"]
-[connection signal="timeout" from="Sword/comboTimer" to="." method="_on_combo_timer_timeout"]
-[connection signal="timeout" from="Sword/slashCooldown" to="." method="_on_slash_cooldown_timeout"]
-[connection signal="timeout" from="Sword/hitboxTimer" to="." method="_on_hitbox_timer_timeout"]
-[connection signal="body_entered" from="Gun" to="." method="_on_sword_body_entered"]
-[connection signal="timeout" from="Gun/fireCooldown" to="." method="_on_slash_cooldown_timeout"]
+[node name="slashCooldown" type="Timer" parent="Camera3D/Sword" unique_id=1326406282]
+wait_time = 0.3
+
+[node name="hitboxTimer" type="Timer" parent="Camera3D/Sword" unique_id=1902908937]
+wait_time = 0.15
+
+[node name="Gun" type="Area3D" parent="Camera3D" unique_id=280430511]
+transform = Transform3D(0.020226335, 0.33688873, -0.9413272, 0.10494471, 0.93560296, 0.33709526, 0.9942723, -0.10560549, -0.016430875, -0.532, -0.955, -0.766)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Camera3D/Gun" unique_id=1280971706]
+transform = Transform3D(0.9997922, 0.020098556, -0.004648313, -0.00607422, 0.07149438, -0.99742323, -0.01971454, 0.9972396, 0.071601346, -0.0056762695, -0.011296824, 0.52828676)
+mesh = SubResource("CapsuleMesh_y4r1p")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Camera3D/Gun" unique_id=1437594811]
+libraries/ = SubResource("AnimationLibrary_dqkch")
+
+[node name="fireCooldown" type="Timer" parent="Camera3D/Gun" unique_id=1781863380]
+wait_time = 0.3
+
+[node name="dashTimer" type="Timer" parent="." unique_id=919911522]
+one_shot = true
+
+[node name="Hurtbox" type="Area3D" parent="." unique_id=1836477525]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=315886614]
+shape = SubResource("BoxShape3D_y25gk")
+
+[connection signal="body_entered" from="Camera3D/Sword" to="." method="_on_sword_body_entered"]
+[connection signal="timeout" from="Camera3D/Sword/comboTimer" to="." method="_on_combo_timer_timeout"]
+[connection signal="timeout" from="Camera3D/Sword/slashCooldown" to="." method="_on_slash_cooldown_timeout"]
+[connection signal="timeout" from="Camera3D/Sword/hitboxTimer" to="." method="_on_hitbox_timer_timeout"]
+[connection signal="body_entered" from="Camera3D/Gun" to="." method="_on_sword_body_entered"]
+[connection signal="timeout" from="Camera3D/Gun/fireCooldown" to="." method="_on_slash_cooldown_timeout"]
 [connection signal="timeout" from="dashTimer" to="." method="_on_dash_timer_timeout"]
+[connection signal="body_entered" from="Hurtbox" to="." method="_on_hurtbox_body_entered"]
