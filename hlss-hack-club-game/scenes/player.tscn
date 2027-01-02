@@ -426,7 +426,7 @@ transform = Transform3D(0.020226335, 0.33688873, -0.9413272, 0.10494471, 0.93560
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Camera3D/Gun" unique_id=1280971706]
 transform = Transform3D(0.9997922, 0.020098556, -0.004648313, -0.00607422, 0.07149438, -0.99742323, -0.01971454, 0.9972396, 0.071601346, -0.0056762695, -0.011296824, 0.52828676)
-mesh = SubResource("CapsuleMesh_y4r1p")
+mesh = SubResource("ArrayMesh_ukwvh")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Camera3D/Gun" unique_id=1437594811]
 libraries/ = SubResource("AnimationLibrary_dqkch")
